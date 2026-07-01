@@ -1,0 +1,55 @@
+'use client';
+
+import React from 'react';
+import { Linkedin, Github, Mail } from 'lucide-react';
+
+export default function Footer() {
+  const currentYear = new Date().getFullYear();
+
+  return (
+    <footer className="relative border-t border-accent-cyan/10 py-8 px-6 bg-bg-primary z-10 font-sans">
+      <div className="max-w-7xl mx-auto flex flex-col md:flex-row items-center justify-between gap-4 text-xs text-text-muted">
+        
+        {/* Left: Copyright */}
+        <div className="order-2 md:order-1 font-mono">
+          &copy; {currentYear} Karan Kumar Motton
+        </div>
+
+        {/* Center: Made with tag */}
+        <div className="order-1 md:order-2 font-mono text-text-secondary hover:text-accent-cyan transition-colors duration-300">
+          &lt; Made with Python &amp; caffeine /&gt;
+        </div>
+
+        {/* Right: Social Icons */}
+        <div className="order-3 flex items-center gap-5">
+          <a
+            href="https://www.linkedin.com/in/karankumarmotton77"
+            target="_blank"
+            rel="noopener noreferrer"
+            className="hover:text-accent-cyan hover:scale-110 transition-all duration-300 text-text-secondary hover:text-accent-cyan"
+            aria-label="LinkedIn"
+          >
+            <Linkedin className="w-4.5 h-4.5" />
+          </a>
+          <a
+            href="https://github.com/Zerox-webb"
+            target="_blank"
+            rel="noopener noreferrer"
+            className="hover:text-accent-cyan hover:scale-110 transition-all duration-300 text-text-secondary"
+            aria-label="GitHub"
+          >
+            <Github className="w-4.5 h-4.5" />
+          </a>
+          <a
+            href="mailto:talkwithkaran77@gmail.com"
+            className="hover:text-accent-cyan hover:scale-110 transition-all duration-300 text-text-secondary"
+            aria-label="Email"
+          >
+            <Mail className="w-4.5 h-4.5" />
+          </a>
+        </div>
+
+      </div>
+    </footer>
+  );
+}

@@ -1,0 +1,92 @@
+%PDF-1.4
+1 0 obj
+<< /Type /Catalog /Pages 2 0 R >>
+endobj
+2 0 obj
+<< /Type /Pages /Kids [3 0 R] /Count 1 >>
+endobj
+3 0 obj
+<< /Type /Page /Parent 2 0 R /Resources 4 0 R /MediaBox [0 0 595.27 841.89] /Contents 5 0 R >>
+endobj
+4 0 obj
+<< /Font << /F1 << /Type /Font /Subtype /Type1 /BaseFont /Helvetica >> /F2 << /Type /Font /Subtype /Type1 /BaseFont /Helvetica-Bold >> >> >>
+endobj
+5 0 obj
+<< /Length 4076 >>
+stream
+BT
+/F1 10 Tf
+12.5 TL
+40 800 Td
+/F2 11 Tf (Karan Kumar Motton) Tj T* /F1 10 Tf
+(Hoshiarpur, Punjab | +91 7719669033 | talkwithkaran77@gmail.com) Tj T*
+(LinkedIn: www.linkedin.com/in/karankumarmotton77 | GitHub: github.com/Zerox-webb) Tj T*
+() Tj T*
+T* /F2 12.5 Tf (Profile) Tj T* /F1 10 Tf
+(B.Tech IT graduate \(2026, CGPA: 7.9/10\) specializing in Machine Learning, Generative AI, and Python.) Tj T*
+(Proficient in Scikit-learn, Pandas, NumPy, TensorFlow, LangChain, Hugging Face, Ollama, and OpenAI API) Tj T*
+(-- with hands-on experience building end-to-end ML pipelines and intelligent AI applications,) Tj T*
+(achieving up to 88% model accuracy on real-world datasets. Seeking entry-level roles in AI/ML, Data Science, and Data Analytics.) Tj T*
+() Tj T*
+T* /F2 12.5 Tf (Project) Tj T* /F1 10 Tf
+(Data Science & Machine Learning Projects) Tj T*
+/F2 11 Tf (Titanic Survival Prediction) Tj T* /F1 10 Tf
+(1. Technologies: Python, Pandas, NumPy, Matplotlib, Seaborn, Scikit-learn) Tj T*
+(2. Cleaned and preprocessed the dataset by handling missing values, outliers, and data inconsistencies.) Tj T*
+(3. Performed exploratory data analysis \(EDA\) and feature engineering to identify key patterns.) Tj T*
+(4. Built and evaluated classification models using Scikit-learn, achieving 85%+ prediction accuracy.) Tj T*
+() Tj T*
+/F2 11 Tf (Countries by Population Analysis) Tj T* /F1 10 Tf
+(- Technologies: Python, Pandas, NumPy, Matplotlib, Seaborn.) Tj T*
+(- Cleaned, transformed, and analyzed population datasets using Pandas and NumPy.) Tj T*
+(- Conducted exploratory data analysis \(EDA\) and created visualizations to identify global population trends.) Tj T*
+(- Generated actionable insights through statistical analysis and interactive data visualizations.) Tj T*
+() Tj T*
+/F2 11 Tf (NEURIXA AI - LLM-Augmented Drug Interaction & Adverse Effects Prediction System) Tj T* /F1 10 Tf
+(- Technologies: Python, FastAPI, Next.js 14, TypeScript, MongoDB, LangChain, Ollama \(Llama 3\),) Tj T*
+(  Scikit-learn, OpenCV, EasyOCR, Tailwind CSS) Tj T*
+(- Developed a full-stack Generative AI application using Python \(FastAPI\) for backend and Next.js 14 for frontend.) Tj T*
+(- Built a RAG pipeline with LangChain and Ollama \(Llama 3\) to analyze medical data and generate responses.) Tj T*
+(- Implemented OCR with EasyOCR and OpenCV to extract text from prescriptions and medicine labels.) Tj T*
+(- Used MongoDB for data storage and Scikit-learn for data preprocessing and machine learning workflows.) Tj T*
+() Tj T*
+T* /F2 12.5 Tf (Skills) Tj T* /F1 10 Tf
+(- Languages & Tools: Python | SQL | GitHub | Jupyter Notebook | Streamlit | FastAPI | Matplotlib | NumPy | Pandas | Scikit-learn | TensorFlow.) Tj T*
+(- AI/ML: Machine Learning | Deep Learning | NLP | Generative AI | K-Means | KNN | Logistic Regression | Feature Engineering | GridSearchCV | EDA.) Tj T*
+(- Generative AI: LangChain | Hugging Face | Ollama | OpenAI API | RAG | Prompt Engineering | Vector Databases | LLM Integration.) Tj T*
+(- Software Packages: Google Colab | Jupyter Notebook | Antigravity | VS Code | Ollama) Tj T*
+() Tj T*
+T* /F2 12.5 Tf (Certifications) Tj T* /F1 10 Tf
+(- Fundamentals Of Encryption & Quantum-Safe Techniques, IBM Skill Network) Tj T*
+(- Full Stack Development\(MERN\), Novitech) Tj T*
+(- OCI GEN AI, Oracle) Tj T*
+() Tj T*
+T* /F2 12.5 Tf (Education) Tj T* /F1 10 Tf
+/F2 11 Tf (Govt. Senior Secondary School Baghpur Sataur, Hoshiarpur \(Apr 2021 to Mar 2022\)) Tj T* /F1 10 Tf
+(Class XII \(Science\)) Tj T*
+/F2 11 Tf (Rayat Bahra Institute of Engineering And Nano-Technology, Hoshiarpur \(Jun 2022-Jun 2026\)) Tj T* /F1 10 Tf
+(B.Tech\(Information Technology\) CGPA: 7.9/10) Tj T*
+() Tj T*
+T* /F2 12.5 Tf (Languages) Tj T* /F1 10 Tf
+(Hindi, English, Punjabi) Tj T*
+() Tj T*
+T* /F2 12.5 Tf (Additional Experience) Tj T* /F1 10 Tf
+/F2 11 Tf (Management trainee, Mozohunt \(2023 - 2024\)) Tj T* /F1 10 Tf
+(- Coordinated operations across a team of 5+ members and prepared Python-based reports and) Tj T*
+(  performance summaries, reducing reporting time by 25% through automation.) Tj T*
+ET
+endstream
+endobj
+xref
+0 6
+0000000000 65535 f 
+0000000009 00000 n 
+0000000058 00000 n 
+0000000115 00000 n 
+0000000225 00000 n 
+0000000381 00000 n 
+trailer
+<< /Size 6 /Root 1 0 R >>
+startxref
+4509
+%%EOF

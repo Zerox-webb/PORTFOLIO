@@ -1,0 +1,215 @@
+'use client';
+
+import React, { useState } from 'react';
+import { motion } from 'framer-motion';
+import { Mail, Phone, MapPin, Linkedin, Github, Send } from 'lucide-react';
+
+export default function Contact() {
+  const [formState, setFormState] = useState({ name: '', email: '', message: '' });
+  const [isSubmitting, setIsSubmitting] = useState(false);
+  const [success, setSuccess] = useState(false);
+
+  const handleSubmit = async (e: React.FormEvent) => {
+    e.preventDefault();
+    setIsSubmitting(true);
+    // Simulate API request
+    setTimeout(() => {
+      setIsSubmitting(false);
+      setSuccess(true);
+      setFormState({ name: '', email: '', message: '' });
+      setTimeout(() => setSuccess(false), 5000);
+    }, 1500);
+  };
+
+  const handleInputChange = (e: React.ChangeEvent<HTMLInputElement | HTMLTextAreaElement>) => {
+    const { name, value } = e.target;
+    setFormState((prev) => ({ ...prev, [name]: value }));
+  };
+
+  return (
+    <section id="contact" className="relative py-24 px-6 overflow-hidden">
+      <div className="max-w-5xl mx-auto font-sans">
+        
+        {/* Section Header */}
+        <div className="text-center max-w-2xl mx-auto mb-16 space-y-3">
+          <span className="font-mono text-xs font-semibold uppercase tracking-wider text-accent-cyan">
+            CONTACT
+          </span>
+          <h2 className="text-3xl sm:text-4xl md:text-5xl font-bold font-display tracking-tight text-text-primary">
+            Let's build something together
+          </h2>
+          <p className="text-sm sm:text-base text-text-secondary">
+            I'm actively looking for AI/ML opportunities. Whether you have a role, a project, or just want to talk tech — my inbox is open.
+          </p>
+        </div>
+
+        {/* Contact Glass Card */}
+        <motion.div
+          initial={{ opacity: 0, scale: 0.95 }}
+          whileInView={{ opacity: 1, scale: 1 }}
+          viewport={{ once: true, margin: '-100px' }}
+          transition={{ duration: 0.6, ease: 'easeOut' }}
+          className="glass-card overflow-hidden p-6 md:p-10 lg:p-12 grid grid-cols-1 md:grid-cols-12 gap-10 items-stretch"
+        >
+          
+          {/* Left Column: Details & Socials */}
+          <div className="md:col-span-5 flex flex-col justify-between gap-8 text-left">
+            <div className="space-y-6">
+              <h3 className="text-lg md:text-xl font-bold font-display text-text-primary">
+                Contact Details
+              </h3>
+
+              {/* Details List */}
+              <div className="space-y-4">
+                <a
+                  href="mailto:talkwithkaran77@gmail.com"
+                  className="flex items-center gap-3.5 group text-text-secondary hover:text-accent-cyan transition-colors"
+                >
+                  <div className="p-2.5 rounded-lg bg-bg-primary/50 border border-accent-cyan/10 text-accent-cyan group-hover:shadow-[0_0_10px_rgba(255,159,28,0.15)] transition-all">
+                    <Mail className="w-4 h-4" />
+                  </div>
+                  <span className="text-xs sm:text-sm font-mono truncate">talkwithkaran77@gmail.com</span>
+                </a>
+                <a
+                  href="tel:+917719669033"
+                  className="flex items-center gap-3.5 group text-text-secondary hover:text-accent-cyan transition-colors"
+                >
+                  <div className="p-2.5 rounded-lg bg-bg-primary/50 border border-accent-cyan/10 text-accent-cyan group-hover:shadow-[0_0_10px_rgba(255,159,28,0.15)] transition-all">
+                    <Phone className="w-4 h-4" />
+                  </div>
+                  <span className="text-xs sm:text-sm font-mono">+91 7719669033</span>
+                </a>
+                <div className="flex items-center gap-3.5 text-text-secondary">
+                  <div className="p-2.5 rounded-lg bg-bg-primary/50 border border-accent-cyan/10 text-accent-cyan">
+                    <MapPin className="w-4 h-4" />
+                  </div>
+                  <span className="text-xs sm:text-sm font-mono">Hoshiarpur, Punjab, India</span>
+                </div>
+              </div>
+            </div>
+
+            {/* Social Grid */}
+            <div className="space-y-4 pt-6 border-t border-accent-cyan/10">
+              <h4 className="text-xs font-mono font-semibold uppercase tracking-wider text-text-muted">
+                Social Connect
+              </h4>
+              <div className="flex gap-3">
+                <a
+                  href="https://www.linkedin.com/in/karankumarmotton77"
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="flex items-center justify-center p-3 rounded-xl bg-bg-primary/50 border border-accent-cyan/10 text-text-secondary hover:text-accent-cyan hover:scale-110 hover:border-accent-cyan/30 transition-all duration-300 shadow-md"
+                  aria-label="LinkedIn"
+                >
+                  <Linkedin className="w-5 h-5" />
+                </a>
+                <a
+                  href="https://github.com/Zerox-webb"
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="flex items-center justify-center p-3 rounded-xl bg-bg-primary/50 border border-accent-cyan/10 text-text-secondary hover:text-accent-cyan hover:scale-110 hover:border-accent-cyan/30 transition-all duration-300 shadow-md"
+                  aria-label="GitHub"
+                >
+                  <Github className="w-5 h-5" />
+                </a>
+              </div>
+            </div>
+          </div>
+
+          {/* Right Column: Form */}
+          <div className="md:col-span-7 flex flex-col justify-center text-left">
+            <form onSubmit={handleSubmit} className="space-y-5">
+              
+              {/* Name */}
+              <div className="space-y-1.5">
+                <label htmlFor="name" className="font-mono text-xs text-text-secondary">
+                  Your Name
+                </label>
+                <input
+                  type="text"
+                  id="name"
+                  name="name"
+                  required
+                  value={formState.name}
+                  onChange={handleInputChange}
+                  className="w-full bg-bg-primary/40 border border-accent-cyan/15 focus:border-accent-cyan rounded-lg px-4 py-3 text-sm text-text-primary placeholder-[#4A6080] outline-none transition-all duration-300 focus:shadow-[0_0_10px_rgba(var(--accent-cyan-rgb),0.2)]"
+                  placeholder="John Doe"
+                />
+              </div>
+
+              {/* Email */}
+              <div className="space-y-1.5">
+                <label htmlFor="email" className="font-mono text-xs text-text-secondary">
+                  Email Address
+                </label>
+                <input
+                  type="email"
+                  id="email"
+                  name="email"
+                  required
+                  value={formState.email}
+                  onChange={handleInputChange}
+                  className="w-full bg-bg-primary/40 border border-accent-cyan/15 focus:border-accent-cyan rounded-lg px-4 py-3 text-sm text-text-primary placeholder-[#4A6080] outline-none transition-all duration-300 focus:shadow-[0_0_10px_rgba(var(--accent-cyan-rgb),0.2)]"
+                  placeholder="johndoe@example.com"
+                />
+              </div>
+
+              {/* Message */}
+              <div className="space-y-1.5">
+                <label htmlFor="message" className="font-mono text-xs text-text-secondary">
+                  Message
+                </label>
+                <textarea
+                  id="message"
+                  name="message"
+                  required
+                  rows={4}
+                  value={formState.message}
+                  onChange={handleInputChange}
+                  className="w-full bg-bg-primary/40 border border-accent-cyan/15 focus:border-accent-cyan rounded-lg px-4 py-3 text-sm text-text-primary placeholder-[#4A6080] outline-none transition-all duration-300 focus:shadow-[0_0_10px_rgba(var(--accent-cyan-rgb),0.2)] resize-none"
+                  placeholder="How can I help you?"
+                />
+              </div>
+
+              {/* Submit Button */}
+              <button
+                type="submit"
+                disabled={isSubmitting}
+                className="shimmer-btn w-full py-3.5 rounded-lg font-mono text-sm font-semibold text-white bg-gradient-to-r from-accent-cyan to-accent-purple hover:shadow-[0_0_15px_rgba(var(--accent-cyan-rgb),0.3)] transition-all duration-300 flex items-center justify-center gap-2.5 disabled:opacity-50 disabled:cursor-not-allowed"
+              >
+                {isSubmitting ? (
+                  <>
+                    <span className="w-4 h-4 border-2 border-white/30 border-t-white rounded-full animate-spin" />
+                    Sending Message...
+                  </>
+                ) : (
+                  <>
+                    <Send className="w-4 h-4" />
+                    Send Message
+                  </>
+                )}
+              </button>
+
+              {/* Success Message Banner */}
+              {success && (
+                <motion.div
+                  initial={{ opacity: 0, y: 10 }}
+                  animate={{ opacity: 1, y: 0 }}
+                  className="p-3 bg-[#10b981]/10 border border-[#10b981]/25 text-[#10b981] rounded-lg font-mono text-xs text-center"
+                >
+                  ✓ Thanks! Your message was sent successfully. I'll get back to you soon.
+                </motion.div>
+              )}
+            </form>
+          </div>
+
+        </motion.div>
+      </div>
+
+      {/* 3D Perspective Grid */}
+      <div className="perspective-grid-container">
+        <div className="perspective-grid" />
+      </div>
+    </section>
+  );
+}

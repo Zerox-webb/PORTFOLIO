@@ -1,0 +1,243 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+:root {
+  --bg-primary: #0F0E0D;
+  --bg-secondary: #171513;
+  --bg-card: #201D1A;
+  --accent-cyan: #FF9F1C;      /* Amber / Orange */
+  --accent-cyan-rgb: 255, 159, 28;
+  --accent-purple: #E76F51;    /* Rose Gold / Coral */
+  --accent-purple-rgb: 231, 111, 81;
+  --accent-mid: #F4A261;       /* Warm Sandy Gold */
+  --text-primary: #FDFaf7;     /* Warm white */
+  --text-secondary: #BFAEA4;   /* Warm grey */
+  --text-muted: #6B5B52;       /* Dimmest warm grey */
+  --border-glow: rgba(255, 159, 28, 0.12);
+  --glass-bg: rgba(32, 29, 26, 0.6);
+}
+
+body {
+  position: relative;
+  background-color: var(--bg-primary);
+  color: var(--text-primary);
+  font-family: "Times New Roman", Times, serif;
+  overflow-x: hidden;
+  transition: background-color 0.3s ease, color 0.3s ease;
+}
+
+/* Glassmorphism Card Style */
+.glass-card {
+  background: var(--glass-bg);
+  backdrop-filter: blur(16px);
+  -webkit-backdrop-filter: blur(16px);
+  border: 1px solid var(--border-glow);
+  border-radius: 16px;
+  box-shadow: 0 8px 32px rgba(0, 0, 0, 0.5),
+              inset 0 1px 0 rgba(255, 255, 255, 0.05);
+  transition: border-color 0.3s ease, box-shadow 0.3s ease, transform 0.3s ease;
+}
+
+.glass-card:hover {
+  border-color: rgba(var(--accent-cyan-rgb), 0.35);
+  box-shadow: 0 8px 40px rgba(var(--accent-cyan-rgb), 0.12),
+              0 0 0 1px rgba(var(--accent-cyan-rgb), 0.08);
+}
+
+/* Text Gradient */
+.text-gradient {
+  background: linear-gradient(135deg, var(--accent-cyan), var(--accent-purple));
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  background-clip: text;
+}
+
+/* Shimmer animation for buttons */
+@keyframes shimmer {
+  0% {
+    transform: translateX(-100%);
+  }
+  100% {
+    transform: translateX(100%);
+  }
+}
+
+.shimmer-btn {
+  position: relative;
+  overflow: hidden;
+}
+
+.shimmer-btn::after {
+  content: '';
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  background: linear-gradient(
+    90deg,
+    transparent,
+    rgba(255, 255, 255, 0.12),
+    transparent
+  );
+  transform: translateX(-100%);
+}
+
+.shimmer-btn:hover::after {
+  animation: shimmer 1.5s infinite;
+}
+
+/* Blob Animation */
+@keyframes blobFloat {
+  0%, 100% { transform: translate(0, 0) scale(1); }
+  33%       { transform: translate(30px, -20px) scale(1.05); }
+  66%       { transform: translate(-20px, 15px) scale(0.97); }
+}
+
+.blob-1 {
+  animation: blobFloat 8s ease-in-out infinite;
+}
+
+.blob-2 {
+  animation: blobFloat 10s ease-in-out infinite reverse;
+}
+
+/* Background Spotlight */
+.bg-spotlight {
+  position: fixed;
+  inset: 0;
+  pointer-events: none;
+  z-index: -1;
+  background: radial-gradient(
+    700px circle at var(--mouse-x, 50%) var(--mouse-y, 50%),
+    rgba(var(--accent-cyan-rgb), 0.08),
+    rgba(var(--accent-purple-rgb), 0.03) 35%,
+    transparent 75%
+  );
+  opacity: 0;
+  transition: opacity 1s cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+.mouse-active .bg-spotlight {
+  opacity: 1;
+}
+
+.light .bg-spotlight {
+  background: radial-gradient(
+    800px circle at var(--mouse-x, 50%) var(--mouse-y, 50%),
+    rgba(var(--accent-cyan-rgb), 0.04),
+    rgba(var(--accent-purple-rgb), 0.015) 30%,
+    transparent 70%
+  );
+}
+
+/* Background drifting geometric shapes animations */
+@keyframes backgroundDrift {
+  0% { transform: translate(0, 0) rotate(0deg) scale(1); }
+  33% { transform: translate(4vw, -4vh) rotate(120deg) scale(1.05); }
+  66% { transform: translate(-3vw, 5vh) rotate(240deg) scale(0.96); }
+  100% { transform: translate(0, 0) rotate(360deg) scale(1); }
+}
+
+@keyframes backgroundDriftReverse {
+  0% { transform: translate(0, 0) rotate(360deg) scale(1); }
+  33% { transform: translate(-5vw, 4vh) rotate(240deg) scale(0.95); }
+  66% { transform: translate(3vw, -5vh) rotate(120deg) scale(1.06); }
+  100% { transform: translate(0, 0) rotate(0deg) scale(1); }
+}
+
+.animate-drift-slow {
+  animation: backgroundDrift 35s ease-in-out infinite;
+}
+
+.animate-drift-reverse {
+  animation: backgroundDriftReverse 40s ease-in-out infinite;
+}
+
+/* Background Patterns */
+.bg-pattern-grid {
+  background-image: 
+    linear-gradient(to right, rgba(var(--accent-cyan-rgb), 0.035) 1px, transparent 1px),
+    linear-gradient(to bottom, rgba(var(--accent-cyan-rgb), 0.035) 1px, transparent 1px);
+  background-size: 40px 40px;
+}
+
+.bg-pattern-dots {
+  background-image: radial-gradient(rgba(var(--accent-cyan-rgb), 0.075) 1.2px, transparent 1.2px);
+  background-size: 24px 24px;
+}
+
+.bg-pattern-lines {
+  background-image: repeating-linear-gradient(
+    45deg, 
+    rgba(var(--accent-cyan-rgb), 0.015) 0px, 
+    rgba(var(--accent-cyan-rgb), 0.015) 1px, 
+    transparent 1px, 
+    transparent 12px
+  );
+}
+
+.bg-pattern-none {
+  background-image: none;
+}
+
+/* Custom Scrollbar */
+::-webkit-scrollbar {
+  width: 8px;
+}
+::-webkit-scrollbar-track {
+  background: var(--bg-primary);
+}
+::-webkit-scrollbar-thumb {
+  background: rgba(var(--accent-cyan-rgb), 0.15);
+  border-radius: 4px;
+}
+::-webkit-scrollbar-thumb:hover {
+  background: rgba(var(--accent-cyan-rgb), 0.3);
+}
+
+/* Custom styles for typewriter */
+.typed-cursor {
+  color: var(--accent-cyan);
+  font-weight: bold;
+}
+
+/* 3D Perspective Grid */
+@keyframes gridMove {
+  0% {
+    background-position: 0 0;
+  }
+  100% {
+    background-position: 0 1000px;
+  }
+}
+
+.perspective-grid-container {
+  perspective: 500px;
+  position: absolute;
+  bottom: 0;
+  left: 0;
+  right: 0;
+  height: 40vh;
+  overflow: hidden;
+  pointer-events: none;
+  z-index: 0;
+}
+
+.perspective-grid {
+  width: 200%;
+  height: 200%;
+  position: absolute;
+  bottom: 0;
+  left: -50%;
+  background-image: 
+    linear-gradient(to right, rgba(var(--accent-cyan-rgb), 0.12) 1px, transparent 1px),
+    linear-gradient(to bottom, rgba(var(--accent-cyan-rgb), 0.12) 1px, transparent 1px);
+  background-size: 50px 50px;
+  transform: rotateX(60deg);
+  transform-origin: bottom center;
+  animation: gridMove 25s linear infinite;
+  mask-image: linear-gradient(to top, rgba(0, 0, 0, 1) 0%, rgba(0, 0, 0, 0) 80%);
+  -webkit-mask-image: linear-gradient(to top, rgba(0, 0, 0, 1) 0%, rgba(0, 0, 0, 0) 80%);
+}
