@@ -8,7 +8,7 @@ const responses: { [key: string]: string } = {
   skills: "Karan specializes in Python, Machine Learning (Scikit-learn, TensorFlow), and Generative AI (LangChain, Hugging Face, Ollama, Llama 3). He also works with FastAPI, MongoDB, Next.js, and TypeScript.",
   projects: "Karan's featured project is NEURIXA AI, an LLM-augmented drug interaction prediction system built with FastAPI, Next.js 14, LangChain, Ollama (Llama 3), EasyOCR, and OpenCV. He has also built Titanic Survival classifiers and Population data analysis models.",
   education: "Karan is a B.Tech IT Graduate (2022-2026) from Rayat Bahra Institute of Engineering And Nano-Technology, Hoshiarpur, Punjab, with an academic standing of 7.9/10 CGPA.",
-  experience: "Karan worked as a Management Trainee at Mozohunt (2023-2024), where he coordinated operation pipelines and built Python scripts that automated reporting, cutting turnaround time by 25%.",
+  experience: "Karan's experience includes:\n• AI & Data Science Intern @ Coder Roots: Built ML models, dashboards (Power BI, Tableau), and LLM/RAG applications with LangChain & FastAPI.\n• Management Trainee @ Mozohunt: Coordinated operations and built Python-based reporting automation, reducing reporting time by 25%.",
   contact: "You can get in touch with Karan at:\n📧 talkwithkaran77@gmail.com\n📱 +91 7719669033\n🔗 linkedin.com/in/karankumarmotton77",
 };
 

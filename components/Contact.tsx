@@ -133,7 +133,7 @@ export default function Contact() {
                   value={formState.name}
                   onChange={handleInputChange}
                   className="w-full bg-bg-primary/40 border border-accent-cyan/15 focus:border-accent-cyan rounded-lg px-4 py-3 text-sm text-text-primary placeholder-[#4A6080] outline-none transition-all duration-300 focus:shadow-[0_0_10px_rgba(var(--accent-cyan-rgb),0.2)]"
-                  placeholder="John Doe"
+                  placeholder="Full Name"
                 />
               </div>
 
@@ -150,7 +150,7 @@ export default function Contact() {
                   value={formState.email}
                   onChange={handleInputChange}
                   className="w-full bg-bg-primary/40 border border-accent-cyan/15 focus:border-accent-cyan rounded-lg px-4 py-3 text-sm text-text-primary placeholder-[#4A6080] outline-none transition-all duration-300 focus:shadow-[0_0_10px_rgba(var(--accent-cyan-rgb),0.2)]"
-                  placeholder="johndoe@example.com"
+                  placeholder="Your Email address"
                 />
               </div>
 

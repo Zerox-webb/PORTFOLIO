@@ -32,79 +32,113 @@ export default function Experience() {
           </h2>
         </div>
 
-        {/* Timeline Container */}
-        <div className="relative mt-12 grid grid-cols-1 md:grid-cols-12 gap-4">
-          
-          {/* Vertical Line for Desktop & Mobile */}
+        {/* Timeline Items */}
+        <div className="space-y-12 relative mt-12">
+          {/* Vertical Line */}
           <div className="absolute left-4 md:left-1/2 md:transform md:-translate-x-1/2 top-0 bottom-0 w-[2px] bg-bg-card">
-            {/* Scroll-animated drawing line */}
             <motion.div
               style={{ scaleY, originY: 0 }}
               className="w-full h-full bg-gradient-to-b from-accent-cyan to-accent-purple"
             />
           </div>
 
-          {/* Experience Item */}
-          {/* Empty column to push the experience item to the right on desktop */}
-          <div className="hidden md:block md:col-span-6" />
+          {/* Item 1: Coder Roots */}
+          <div className="relative grid grid-cols-1 md:grid-cols-12 gap-4 items-start">
+            <div className="absolute left-4 md:left-1/2 md:transform md:-translate-x-1/2 top-6 z-10">
+              <div className="w-[12px] h-[12px] bg-accent-cyan border-2 border-bg-primary rounded-full shadow-[0_0_12px_rgba(0,229,255,0.8)]" />
+            </div>
 
-          {/* Timeline Node Dot */}
-          <div className="absolute left-4 md:left-1/2 md:transform md:-translate-x-1/2 top-8 z-10">
-            <div className="w-[12px] h-[12px] bg-accent-cyan border-2 border-bg-primary rounded-full shadow-[0_0_12px_rgba(255,159,28,0.8)]" />
-          </div>
-
-          {/* Right Side Card (Mozohunt) */}
-          <motion.div
-            initial={{ opacity: 0, x: 40 }}
-            whileInView={{ opacity: 1, x: 0 }}
-            viewport={{ once: true, margin: '-50px' }}
-            transition={{ duration: 0.6, ease: 'easeOut' }}
-            className="col-span-12 md:col-span-6 pl-8 md:pl-10 text-left"
-          >
-            <div className="glass-card p-6 md:p-8 hover:border-accent-cyan/30 transition-all duration-300 relative">
-              {/* Card Arrow pointing to the timeline */}
-              <div className="absolute top-[32px] -left-[8px] md:-left-[9px] w-4 h-4 bg-bg-card border-b border-l border-accent-cyan/12 rotate-45 hidden md:block" />
-
-              {/* Title & Company */}
-              <div className="flex flex-col sm:flex-row justify-between items-start gap-2 mb-4">
-                <div>
-                  <h3 className="text-xl font-bold font-display text-text-primary">
-                    Management Trainee
-                  </h3>
-                  <div className="flex items-center gap-2 text-accent-cyan font-mono text-sm mt-1">
-                    <Briefcase className="w-3.5 h-3.5" />
-                    <span>Mozohunt</span>
+            <motion.div
+              initial={{ opacity: 0, x: -40 }}
+              whileInView={{ opacity: 1, x: 0 }}
+              viewport={{ once: true, margin: '-50px' }}
+              transition={{ duration: 0.6, ease: 'easeOut' }}
+              className="col-span-12 md:col-span-6 pl-8 md:pl-0 md:pr-10 md:text-right"
+            >
+              <div className="glass-card p-6 md:p-8 hover:border-accent-cyan/30 transition-all duration-300 relative">
+                <div className="flex flex-col sm:flex-row md:flex-col lg:flex-row justify-between items-start md:items-end lg:items-start gap-2 mb-4">
+                  <div>
+                    <h3 className="text-xl font-bold font-display text-text-primary">
+                      AI & Data Science Intern
+                    </h3>
+                    <div className="flex items-center gap-2 text-accent-cyan font-mono text-sm mt-1 md:justify-end">
+                      <Briefcase className="w-3.5 h-3.5" />
+                      <span>Coder Roots</span>
+                    </div>
                   </div>
                 </div>
-                <div className="flex items-center gap-1.5 font-mono text-xs text-text-secondary bg-bg-primary/40 px-2.5 py-1 rounded border border-accent-cyan/5 shrink-0">
-                  <Calendar className="w-3.5 h-3.5 text-text-secondary" />
-                  <span>Mar 2026 – Jan 2026</span>
-                </div>
-              </div>
 
-              {/* Bullets */}
-              <div className="space-y-3 font-sans text-sm md:text-base text-text-secondary">
-                <div className="flex items-start gap-2.5">
-                  <ChevronRight className="w-4 h-4 text-accent-cyan shrink-0 mt-1" />
-                  <p>Coordinated operations across a team of 5+ members.</p>
-                </div>
-                <div className="flex items-start gap-2.5">
-                  <ChevronRight className="w-4 h-4 text-accent-cyan shrink-0 mt-1" />
-                  <p>Built Python-based automation scripts for reports and performance summaries.</p>
-                </div>
-                <div className="flex items-start gap-2.5">
-                  <ChevronRight className="w-4 h-4 text-accent-cyan shrink-0 mt-1" />
-                  <p>Reduced reporting time by 25% through automation.</p>
+                <div className="space-y-2.5 font-sans text-sm md:text-base text-text-secondary">
+                  <div className="flex items-start gap-2.5 md:flex-row-reverse md:text-right">
+                    <ChevronRight className="w-4 h-4 text-accent-cyan shrink-0 mt-1 md:rotate-180" />
+                    <p>Worked on AI, Data Science, Data Analytics, and Generative AI projects.</p>
+                  </div>
+                  <div className="flex items-start gap-2.5 md:flex-row-reverse md:text-right">
+                    <ChevronRight className="w-4 h-4 text-accent-cyan shrink-0 mt-1 md:rotate-180" />
+                    <p>Built ML models and dashboards using Python, SQL, Pandas, Scikit-learn, Power BI, and Tableau.</p>
+                  </div>
+                  <div className="flex items-start gap-2.5 md:flex-row-reverse md:text-right">
+                    <ChevronRight className="w-4 h-4 text-accent-cyan shrink-0 mt-1 md:rotate-180" />
+                    <p>Developed LLM/RAG applications with LangChain and FastAPI.</p>
+                  </div>
+                  <div className="flex items-start gap-2.5 md:flex-row-reverse md:text-right">
+                    <ChevronRight className="w-4 h-4 text-accent-cyan shrink-0 mt-1 md:rotate-180" />
+                    <p>Performed data preprocessing, model development, and AI application deployment.</p>
+                  </div>
                 </div>
               </div>
+            </motion.div>
+            <div className="hidden md:block md:col-span-6" />
+          </div>
 
-              {/* Muted label indicating during studies */}
-              <div className="mt-4 pt-3 border-t border-accent-cyan/10 font-mono text-[10px] text-text-muted">
-                * Completed concurrently during undergraduate studies
-              </div>
+          {/* Item 2: Mozohunt */}
+          <div className="relative grid grid-cols-1 md:grid-cols-12 gap-4 items-start">
+            <div className="hidden md:block md:col-span-6" />
+            <div className="absolute left-4 md:left-1/2 md:transform md:-translate-x-1/2 top-6 z-10">
+              <div className="w-[12px] h-[12px] bg-accent-purple border-2 border-bg-primary rounded-full shadow-[0_0_12px_rgba(168,85,247,0.8)]" />
             </div>
-          </motion.div>
 
+            <motion.div
+              initial={{ opacity: 0, x: 40 }}
+              whileInView={{ opacity: 1, x: 0 }}
+              viewport={{ once: true, margin: '-50px' }}
+              transition={{ duration: 0.6, ease: 'easeOut' }}
+              className="col-span-12 md:col-span-6 pl-8 md:pl-10 text-left"
+            >
+              <div className="glass-card p-6 md:p-8 hover:border-accent-purple/30 transition-all duration-300 relative">
+                <div className="flex flex-col sm:flex-row justify-between items-start gap-2 mb-4">
+                  <div>
+                    <h3 className="text-xl font-bold font-display text-text-primary">
+                      Management Trainee
+                    </h3>
+                    <div className="flex items-center gap-2 text-accent-purple font-mono text-sm mt-1">
+                      <Briefcase className="w-3.5 h-3.5" />
+                      <span>Mozohunt</span>
+                    </div>
+                  </div>
+                </div>
+
+                <div className="space-y-2.5 font-sans text-sm md:text-base text-text-secondary">
+                  <div className="flex items-start gap-2.5">
+                    <ChevronRight className="w-4 h-4 text-accent-purple shrink-0 mt-1" />
+                    <p>Coordinated operations across a team of 5+ members and prepared Python-based reports.</p>
+                  </div>
+                  <div className="flex items-start gap-2.5">
+                    <ChevronRight className="w-4 h-4 text-accent-purple shrink-0 mt-1" />
+                    <p>Automated reporting workflows and performance summaries using Python scripts.</p>
+                  </div>
+                  <div className="flex items-start gap-2.5">
+                    <ChevronRight className="w-4 h-4 text-accent-purple shrink-0 mt-1" />
+                    <p>Reduced reporting time by 25% through process automation.</p>
+                  </div>
+                </div>
+
+                <div className="mt-4 pt-3 border-t border-accent-purple/10 font-mono text-[10px] text-text-muted">
+                  * Completed concurrently during undergraduate studies
+                </div>
+              </div>
+            </motion.div>
+          </div>
         </div>
 
       </div>

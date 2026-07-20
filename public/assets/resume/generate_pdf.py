@@ -119,10 +119,15 @@ resume_text = [
     "## Languages",
     "Hindi, English, Punjabi",
     "",
-    "## Additional Experience",
-    "### Management trainee, Mozohunt (2023 - 2024)",
-    "- Coordinated operations across a team of 5+ members and prepared Python-based reports and",
-    "  performance summaries, reducing reporting time by 25% through automation."
+    "## Experience",
+    "### Management trainee, Mozohunt",
+    "- Coordinated operations across a team of 5+ members and prepared Python-based reports and performance summaries, reducing reporting time by 25% through automation.",
+    "",
+    "### AI & Data Science Intern, Coder Roots",
+    "- Worked on AI, Data Science, Data Analytics, and Generative AI projects.",
+    "- Built ML models and dashboards using Python, SQL, Pandas, Scikit-learn, Power BI, and Tableau.",
+    "- Developed LLM/RAG applications with LangChain and FastAPI.",
+    "- Performed data preprocessing, model development, and AI application deployment."
 ]
 
 make_pdf("public/assets/resume/Karan_Kumar_Motton_Resume.pdf", resume_text)
