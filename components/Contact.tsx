@@ -135,25 +135,31 @@ export default function Contact() {
                   href="mailto:talkwithkaran77@gmail.com"
                   className="flex items-center gap-3.5 group text-text-secondary hover:text-accent-cyan transition-colors"
                 >
-                  <div className="p-2.5 rounded-lg bg-bg-primary/50 border border-accent-cyan/10 text-accent-cyan group-hover:shadow-[0_0_10px_rgba(255,159,28,0.15)] transition-all">
+                  <div className="p-2.5 rounded-lg bg-bg-primary/60 border border-accent-cyan/15 text-accent-cyan group-hover:border-accent-cyan/40 group-hover:shadow-[0_0_12px_rgba(var(--accent-cyan-rgb),0.2)] transition-all">
                     <Mail className="w-4 h-4" />
                   </div>
-                  <span className="text-xs sm:text-sm font-mono truncate">talkwithkaran77@gmail.com</span>
+                  <span className="text-xs sm:text-sm font-mono truncate text-text-primary group-hover:text-accent-cyan transition-colors">
+                    talkwithkaran77@gmail.com
+                  </span>
                 </a>
                 <a
                   href="tel:+917719669033"
                   className="flex items-center gap-3.5 group text-text-secondary hover:text-accent-cyan transition-colors"
                 >
-                  <div className="p-2.5 rounded-lg bg-bg-primary/50 border border-accent-cyan/10 text-accent-cyan group-hover:shadow-[0_0_10px_rgba(255,159,28,0.15)] transition-all">
+                  <div className="p-2.5 rounded-lg bg-bg-primary/60 border border-accent-cyan/15 text-accent-cyan group-hover:border-accent-cyan/40 group-hover:shadow-[0_0_12px_rgba(var(--accent-cyan-rgb),0.2)] transition-all">
                     <Phone className="w-4 h-4" />
                   </div>
-                  <span className="text-xs sm:text-sm font-mono">+91 7719669033</span>
+                  <span className="text-xs sm:text-sm font-mono text-text-primary group-hover:text-accent-cyan transition-colors">
+                    +91 7719669033
+                  </span>
                 </a>
                 <div className="flex items-center gap-3.5 text-text-secondary">
-                  <div className="p-2.5 rounded-lg bg-bg-primary/50 border border-accent-cyan/10 text-accent-cyan">
+                  <div className="p-2.5 rounded-lg bg-bg-primary/60 border border-accent-cyan/15 text-accent-cyan">
                     <MapPin className="w-4 h-4" />
                   </div>
-                  <span className="text-xs sm:text-sm font-mono">Hoshiarpur, Punjab, India</span>
+                  <span className="text-xs sm:text-sm font-mono text-text-primary">
+                    Hoshiarpur, Punjab, India
+                  </span>
                 </div>
               </div>
             </div>
@@ -192,7 +198,7 @@ export default function Contact() {
               
               {/* Name */}
               <div className="space-y-1.5">
-                <label htmlFor="name" className="font-mono text-xs text-text-secondary">
+                <label htmlFor="name" className="font-mono text-xs font-semibold text-text-secondary tracking-wide">
                   Your Name
                 </label>
                 <input
@@ -202,14 +208,14 @@ export default function Contact() {
                   required
                   value={formState.name}
                   onChange={handleInputChange}
-                  className="w-full bg-bg-primary/40 border border-accent-cyan/15 focus:border-accent-cyan rounded-lg px-4 py-3 text-sm text-text-primary placeholder-[#4A6080] outline-none transition-all duration-300 focus:shadow-[0_0_10px_rgba(var(--accent-cyan-rgb),0.2)]"
+                  className="w-full bg-bg-card/70 border border-accent-cyan/25 focus:border-accent-cyan rounded-lg px-4 py-3 text-sm font-medium text-text-primary placeholder:text-text-muted outline-none transition-all duration-300 focus:shadow-[0_0_14px_rgba(var(--accent-cyan-rgb),0.3)] focus:bg-bg-card"
                   placeholder="Full Name"
                 />
               </div>
 
               {/* Email */}
               <div className="space-y-1.5">
-                <label htmlFor="email" className="font-mono text-xs text-text-secondary">
+                <label htmlFor="email" className="font-mono text-xs font-semibold text-text-secondary tracking-wide">
                   Email Address
                 </label>
                 <input
@@ -219,14 +225,14 @@ export default function Contact() {
                   required
                   value={formState.email}
                   onChange={handleInputChange}
-                  className="w-full bg-bg-primary/40 border border-accent-cyan/15 focus:border-accent-cyan rounded-lg px-4 py-3 text-sm text-text-primary placeholder-[#4A6080] outline-none transition-all duration-300 focus:shadow-[0_0_10px_rgba(var(--accent-cyan-rgb),0.2)]"
-                  placeholder="Your Email adress"
+                  className="w-full bg-bg-card/70 border border-accent-cyan/25 focus:border-accent-cyan rounded-lg px-4 py-3 text-sm font-medium text-text-primary placeholder:text-text-muted outline-none transition-all duration-300 focus:shadow-[0_0_14px_rgba(var(--accent-cyan-rgb),0.3)] focus:bg-bg-card"
+                  placeholder="Your Email address"
                 />
               </div>
 
               {/* Message */}
               <div className="space-y-1.5">
-                <label htmlFor="message" className="font-mono text-xs text-text-secondary">
+                <label htmlFor="message" className="font-mono text-xs font-semibold text-text-secondary tracking-wide">
                   Message
                 </label>
                 <textarea
@@ -236,7 +242,7 @@ export default function Contact() {
                   rows={4}
                   value={formState.message}
                   onChange={handleInputChange}
-                  className="w-full bg-bg-primary/40 border border-accent-cyan/15 focus:border-accent-cyan rounded-lg px-4 py-3 text-sm text-text-primary placeholder-[#4A6080] outline-none transition-all duration-300 focus:shadow-[0_0_10px_rgba(var(--accent-cyan-rgb),0.2)] resize-none"
+                  className="w-full bg-bg-card/70 border border-accent-cyan/25 focus:border-accent-cyan rounded-lg px-4 py-3 text-sm font-medium text-text-primary placeholder:text-text-muted outline-none transition-all duration-300 focus:shadow-[0_0_14px_rgba(var(--accent-cyan-rgb),0.3)] focus:bg-bg-card resize-none"
                   placeholder="How can I help you?"
                 />
               </div>

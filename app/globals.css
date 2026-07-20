@@ -2,20 +2,52 @@
 @tailwind components;
 @tailwind utilities;
 
-:root {
+:root,
+.dark {
   --bg-primary: #0F0E0D;
   --bg-secondary: #171513;
   --bg-card: #201D1A;
-  --accent-cyan: #FF9F1C;      /* Amber / Orange */
+  --accent-cyan: #FF9F1C;
+  /* Amber / Orange */
   --accent-cyan-rgb: 255, 159, 28;
-  --accent-purple: #E76F51;    /* Rose Gold / Coral */
+  --accent-purple: #E76F51;
+  /* Rose Gold / Coral */
   --accent-purple-rgb: 231, 111, 81;
-  --accent-mid: #F4A261;       /* Warm Sandy Gold */
-  --text-primary: #FDFaf7;     /* Warm white */
-  --text-secondary: #BFAEA4;   /* Warm grey */
-  --text-muted: #6B5B52;       /* Dimmest warm grey */
-  --border-glow: rgba(255, 159, 28, 0.12);
-  --glass-bg: rgba(32, 29, 26, 0.6);
+  --accent-mid: #F4A261;
+  /* Warm Sandy Gold */
+  --text-primary: #FDFaf7;
+  /* Warm white */
+  --text-secondary: #C7B5AA;
+  /* High-contrast light warm grey */
+  --text-muted: #8C7B72;
+  /* Visible muted warm grey */
+  --border-glow: rgba(255, 159, 28, 0.15);
+  --glass-bg: rgba(32, 29, 26, 0.65);
+}
+
+.light {
+  --bg-primary: #FAF6F0;
+  /* Soft light warm cream */
+  --bg-secondary: #F0E8DF;
+  /* Warm surface */
+  --bg-card: #FFFFFF;
+  /* Crisp white card surface */
+  --accent-cyan: #D97706;
+  /* Vibrant Amber */
+  --accent-cyan-rgb: 217, 119, 6;
+  --accent-purple: #E11D48;
+  /* Deep Coral Red */
+  --accent-purple-rgb: 225, 29, 72;
+  --accent-mid: #EA580C;
+  /* Warm Orange */
+  --text-primary: #1C1917;
+  /* Deep rich charcoal text */
+  --text-secondary: #44403C;
+  /* Dark clear body text */
+  --text-muted: #78716C;
+  /* Clear muted text */
+  --border-glow: rgba(217, 119, 6, 0.22);
+  --glass-bg: rgba(255, 255, 255, 0.88);
 }
 
 body {
@@ -35,14 +67,14 @@ body {
   border: 1px solid var(--border-glow);
   border-radius: 16px;
   box-shadow: 0 8px 32px rgba(0, 0, 0, 0.5),
-              inset 0 1px 0 rgba(255, 255, 255, 0.05);
+    inset 0 1px 0 rgba(255, 255, 255, 0.05);
   transition: border-color 0.3s ease, box-shadow 0.3s ease, transform 0.3s ease;
 }
 
 .glass-card:hover {
   border-color: rgba(var(--accent-cyan-rgb), 0.35);
   box-shadow: 0 8px 40px rgba(var(--accent-cyan-rgb), 0.12),
-              0 0 0 1px rgba(var(--accent-cyan-rgb), 0.08);
+    0 0 0 1px rgba(var(--accent-cyan-rgb), 0.08);
 }
 
 /* Text Gradient */
@@ -58,6 +90,7 @@ body {
   0% {
     transform: translateX(-100%);
   }
+
   100% {
     transform: translateX(100%);
   }
@@ -75,12 +108,10 @@ body {
   left: 0;
   width: 100%;
   height: 100%;
-  background: linear-gradient(
-    90deg,
-    transparent,
-    rgba(255, 255, 255, 0.12),
-    transparent
-  );
+  background: linear-gradient(90deg,
+      transparent,
+      rgba(255, 255, 255, 0.12),
+      transparent);
   transform: translateX(-100%);
 }
 
@@ -90,9 +121,19 @@ body {
 
 /* Blob Animation */
 @keyframes blobFloat {
-  0%, 100% { transform: translate(0, 0) scale(1); }
-  33%       { transform: translate(30px, -20px) scale(1.05); }
-  66%       { transform: translate(-20px, 15px) scale(0.97); }
+
+  0%,
+  100% {
+    transform: translate(0, 0) scale(1);
+  }
+
+  33% {
+    transform: translate(30px, -20px) scale(1.05);
+  }
+
+  66% {
+    transform: translate(-20px, 15px) scale(0.97);
+  }
 }
 
 .blob-1 {
@@ -109,12 +150,10 @@ body {
   inset: 0;
   pointer-events: none;
   z-index: -1;
-  background: radial-gradient(
-    700px circle at var(--mouse-x, 50%) var(--mouse-y, 50%),
-    rgba(var(--accent-cyan-rgb), 0.08),
-    rgba(var(--accent-purple-rgb), 0.03) 35%,
-    transparent 75%
-  );
+  background: radial-gradient(700px circle at var(--mouse-x, 50%) var(--mouse-y, 50%),
+      rgba(var(--accent-cyan-rgb), 0.08),
+      rgba(var(--accent-purple-rgb), 0.03) 35%,
+      transparent 75%);
   opacity: 0;
   transition: opacity 1s cubic-bezier(0.16, 1, 0.3, 1);
 }
@@ -124,27 +163,47 @@ body {
 }
 
 .light .bg-spotlight {
-  background: radial-gradient(
-    800px circle at var(--mouse-x, 50%) var(--mouse-y, 50%),
-    rgba(var(--accent-cyan-rgb), 0.04),
-    rgba(var(--accent-purple-rgb), 0.015) 30%,
-    transparent 70%
-  );
+  background: radial-gradient(800px circle at var(--mouse-x, 50%) var(--mouse-y, 50%),
+      rgba(var(--accent-cyan-rgb), 0.04),
+      rgba(var(--accent-purple-rgb), 0.015) 30%,
+      transparent 70%);
 }
 
 /* Background drifting geometric shapes animations */
 @keyframes backgroundDrift {
-  0% { transform: translate(0, 0) rotate(0deg) scale(1); }
-  33% { transform: translate(4vw, -4vh) rotate(120deg) scale(1.05); }
-  66% { transform: translate(-3vw, 5vh) rotate(240deg) scale(0.96); }
-  100% { transform: translate(0, 0) rotate(360deg) scale(1); }
+  0% {
+    transform: translate(0, 0) rotate(0deg) scale(1);
+  }
+
+  33% {
+    transform: translate(4vw, -4vh) rotate(120deg) scale(1.05);
+  }
+
+  66% {
+    transform: translate(-3vw, 5vh) rotate(240deg) scale(0.96);
+  }
+
+  100% {
+    transform: translate(0, 0) rotate(360deg) scale(1);
+  }
 }
 
 @keyframes backgroundDriftReverse {
-  0% { transform: translate(0, 0) rotate(360deg) scale(1); }
-  33% { transform: translate(-5vw, 4vh) rotate(240deg) scale(0.95); }
-  66% { transform: translate(3vw, -5vh) rotate(120deg) scale(1.06); }
-  100% { transform: translate(0, 0) rotate(0deg) scale(1); }
+  0% {
+    transform: translate(0, 0) rotate(360deg) scale(1);
+  }
+
+  33% {
+    transform: translate(-5vw, 4vh) rotate(240deg) scale(0.95);
+  }
+
+  66% {
+    transform: translate(3vw, -5vh) rotate(120deg) scale(1.06);
+  }
+
+  100% {
+    transform: translate(0, 0) rotate(0deg) scale(1);
+  }
 }
 
 .animate-drift-slow {
@@ -157,7 +216,7 @@ body {
 
 /* Background Patterns */
 .bg-pattern-grid {
-  background-image: 
+  background-image:
     linear-gradient(to right, rgba(var(--accent-cyan-rgb), 0.035) 1px, transparent 1px),
     linear-gradient(to bottom, rgba(var(--accent-cyan-rgb), 0.035) 1px, transparent 1px);
   background-size: 40px 40px;
@@ -169,13 +228,11 @@ body {
 }
 
 .bg-pattern-lines {
-  background-image: repeating-linear-gradient(
-    45deg, 
-    rgba(var(--accent-cyan-rgb), 0.015) 0px, 
-    rgba(var(--accent-cyan-rgb), 0.015) 1px, 
-    transparent 1px, 
-    transparent 12px
-  );
+  background-image: repeating-linear-gradient(45deg,
+      rgba(var(--accent-cyan-rgb), 0.015) 0px,
+      rgba(var(--accent-cyan-rgb), 0.015) 1px,
+      transparent 1px,
+      transparent 12px);
 }
 
 .bg-pattern-none {
@@ -186,21 +243,53 @@ body {
 ::-webkit-scrollbar {
   width: 8px;
 }
+
 ::-webkit-scrollbar-track {
   background: var(--bg-primary);
 }
+
 ::-webkit-scrollbar-thumb {
   background: rgba(var(--accent-cyan-rgb), 0.15);
   border-radius: 4px;
 }
+
 ::-webkit-scrollbar-thumb:hover {
   background: rgba(var(--accent-cyan-rgb), 0.3);
 }
 
+/* Ensure typed input text and textareas have high contrast visibility in dark and light modes */
+input,
+textarea {
+  color: var(--text-primary) !important;
+  caret-color: var(--accent-cyan) !important;
+}
+
+/* Fix browser autofill text contrast */
+input:-webkit-autofill,
+input:-webkit-autofill:hover,
+input:-webkit-autofill:focus,
+textarea:-webkit-autofill,
+textarea:-webkit-autofill:hover,
+textarea:-webkit-autofill:focus {
+  -webkit-text-fill-color: var(--text-primary) !important;
+  -webkit-box-shadow: 0 0 0px 1000px var(--bg-card) inset !important;
+  box-shadow: 0 0 0px 1000px var(--bg-card) inset !important;
+  transition: background-color 5000s ease-in-out 0s;
+}
+
 /* Custom styles for typewriter */
 .typed-cursor {
-  color: var(--accent-cyan);
+  color: var(--accent-cyan) !important;
   font-weight: bold;
+  opacity: 1;
+}
+
+.typed-cursor.typed-cursor--blink {
+  animation: typedBlink 0.8s infinite;
+}
+
+@keyframes typedBlink {
+  50% { opacity: 0; }
 }
 
 /* 3D Perspective Grid */
@@ -208,6 +297,7 @@ body {
   0% {
     background-position: 0 0;
   }
+
   100% {
     background-position: 0 1000px;
   }
@@ -231,7 +321,7 @@ body {
   position: absolute;
   bottom: 0;
   left: -50%;
-  background-image: 
+  background-image:
     linear-gradient(to right, rgba(var(--accent-cyan-rgb), 0.12) 1px, transparent 1px),
     linear-gradient(to bottom, rgba(var(--accent-cyan-rgb), 0.12) 1px, transparent 1px);
   background-size: 50px 50px;

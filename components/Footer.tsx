@@ -17,7 +17,7 @@ export default function Footer() {
 
         {/* Center: Made with tag */}
         <div className="order-1 md:order-2 font-mono text-text-secondary hover:text-accent-cyan transition-colors duration-300">
-          &lt; Made with Python &amp; caffeine /&gt;
+          &lt; Thank You For Visiting My Profile &gt;
         </div>
 
         {/* Right: Social Icons */}
