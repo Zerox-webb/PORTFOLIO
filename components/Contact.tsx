@@ -2,23 +2,93 @@
 
 import React, { useState } from 'react';
 import { motion } from 'framer-motion';
-import { Mail, Phone, MapPin, Linkedin, Github, Send } from 'lucide-react';
+import { Mail, Phone, MapPin, Linkedin, Github, Send, CheckCircle2, AlertCircle } from 'lucide-react';
 
 export default function Contact() {
   const [formState, setFormState] = useState({ name: '', email: '', message: '' });
   const [isSubmitting, setIsSubmitting] = useState(false);
   const [success, setSuccess] = useState(false);
+  const [errorMessage, setErrorMessage] = useState('');
 
   const handleSubmit = async (e: React.FormEvent) => {
     e.preventDefault();
     setIsSubmitting(true);
-    // Simulate API request
-    setTimeout(() => {
+    setErrorMessage('');
+    setSuccess(false);
+
+    try {
+      const res = await fetch('/api/contact', {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify(formState),
+      });
+
+      let data: any = {};
+      try {
+        data = await res.json();
+      } catch (parseErr) {
+        data = {};
+      }
+
+      if (res.ok && data.success) {
+        setSuccess(true);
+        setFormState({ name: '', email: '', message: '' });
+        setTimeout(() => setSuccess(false), 8000);
+      } else {
+        // Fallback: direct browser fetch to FormSubmit gateway
+        const directRes = await fetch('https://formsubmit.co/ajax/talkwithkaran77@gmail.com', {
+          method: 'POST',
+          headers: {
+            'Content-Type': 'application/json',
+            'Accept': 'application/json',
+          },
+          body: JSON.stringify({
+            name: formState.name,
+            email: formState.email,
+            message: formState.message,
+            _subject: `Portfolio Message from ${formState.name}`,
+            _captcha: 'false',
+          }),
+        });
+
+        if (directRes.ok) {
+          setSuccess(true);
+          setFormState({ name: '', email: '', message: '' });
+          setTimeout(() => setSuccess(false), 8000);
+        } else {
+          setErrorMessage(data.error || 'Failed to send message. Please try again.');
+        }
+      }
+    } catch (err) {
+      try {
+        const directRes = await fetch('https://formsubmit.co/ajax/talkwithkaran77@gmail.com', {
+          method: 'POST',
+          headers: {
+            'Content-Type': 'application/json',
+            'Accept': 'application/json',
+          },
+          body: JSON.stringify({
+            name: formState.name,
+            email: formState.email,
+            message: formState.message,
+            _subject: `Portfolio Message from ${formState.name}`,
+            _captcha: 'false',
+          }),
+        });
+
+        if (directRes.ok) {
+          setSuccess(true);
+          setFormState({ name: '', email: '', message: '' });
+          setTimeout(() => setSuccess(false), 8000);
+        } else {
+          setErrorMessage('Network error. Please email talkwithkaran77@gmail.com directly.');
+        }
+      } catch (fallbackErr) {
+        setErrorMessage('Network error. Please try sending directly to talkwithkaran77@gmail.com.');
+      }
+    } finally {
       setIsSubmitting(false);
-      setSuccess(true);
-      setFormState({ name: '', email: '', message: '' });
-      setTimeout(() => setSuccess(false), 5000);
-    }, 1500);
+    }
   };
 
   const handleInputChange = (e: React.ChangeEvent<HTMLInputElement | HTMLTextAreaElement>) => {
@@ -150,7 +220,7 @@ export default function Contact() {
                   value={formState.email}
                   onChange={handleInputChange}
                   className="w-full bg-bg-primary/40 border border-accent-cyan/15 focus:border-accent-cyan rounded-lg px-4 py-3 text-sm text-text-primary placeholder-[#4A6080] outline-none transition-all duration-300 focus:shadow-[0_0_10px_rgba(var(--accent-cyan-rgb),0.2)]"
-                  placeholder="Your Email address"
+                  placeholder="Your Email adress"
                 />
               </div>
 
@@ -195,9 +265,22 @@ export default function Contact() {
                 <motion.div
                   initial={{ opacity: 0, y: 10 }}
                   animate={{ opacity: 1, y: 0 }}
-                  className="p-3 bg-[#10b981]/10 border border-[#10b981]/25 text-[#10b981] rounded-lg font-mono text-xs text-center"
+                  className="p-3.5 bg-accent-cyan/10 border border-accent-cyan/30 text-accent-cyan rounded-lg font-mono text-xs text-center flex items-center justify-center gap-2"
                 >
-                  ✓ Thanks! Your message was sent successfully. I'll get back to you soon.
+                  <CheckCircle2 className="w-4 h-4 shrink-0" />
+                  <span>Message sent successfully! Check your inbox for confirmation.</span>
+                </motion.div>
+              )}
+
+              {/* Error Message Banner */}
+              {errorMessage && (
+                <motion.div
+                  initial={{ opacity: 0, y: 10 }}
+                  animate={{ opacity: 1, y: 0 }}
+                  className="p-3.5 bg-accent-purple/10 border border-accent-purple/30 text-accent-purple rounded-lg font-mono text-xs text-center flex items-center justify-center gap-2"
+                >
+                  <AlertCircle className="w-4 h-4 shrink-0" />
+                  <span>{errorMessage}</span>
                 </motion.div>
               )}
             </form>
