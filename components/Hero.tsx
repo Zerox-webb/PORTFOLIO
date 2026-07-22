@@ -15,7 +15,7 @@ export default function Hero() {
     if (prefersReducedMotion) return;
 
     const typed = new Typed(el.current, {
-      strings: ['AI Engineer', 'ML Engineer', 'Python Developer', 'RAG Builder'],
+      strings: ['Gen AI Engineer', 'Data Scientist', 'Data Analyst', 'AI/ML Engineer', 'Python Developer', 'RAG Specialist'],
       typeSpeed: 80,
       backSpeed: 50,
       backDelay: 1500,
@@ -91,7 +91,7 @@ export default function Hero() {
           className="max-w-2xl text-base md:text-lg text-text-secondary leading-relaxed font-sans"
         >
           I build intelligent AI systems — from ML pipelines to full-stack LLM applications.
-          Currently seeking entry-level roles in AI/ML, Data Science, and Data Analytics.
+          Currently seeking entry-level roles in <span className="text-accent-cyan font-semibold">Generative AI</span>, <span className="text-accent-purple font-semibold">Data Science</span>, and <span className="text-accent-cyan font-semibold">Data Analytics</span>.
         </motion.p>
 
         {/* Line 5 */}

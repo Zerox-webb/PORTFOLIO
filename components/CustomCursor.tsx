@@ -28,17 +28,14 @@ export default function CustomCursor() {
 
     setIsVisible(true);
 
+    let rafId: number | null = null;
     const moveCursor = (e: MouseEvent) => {
-      cursorX.set(e.clientX - 8);
-      cursorY.set(e.clientY - 8);
-
-      const root = document.documentElement;
-      root.style.setProperty('--mouse-x', `${e.clientX}px`);
-      root.style.setProperty('--mouse-y', `${e.clientY}px`);
-      
-      if (!root.classList.contains('mouse-active')) {
-        root.classList.add('mouse-active');
-      }
+      if (rafId) return;
+      rafId = requestAnimationFrame(() => {
+        cursorX.set(e.clientX - 8);
+        cursorY.set(e.clientY - 8);
+        rafId = null;
+      });
     };
 
     const handleMouseOver = (e: MouseEvent) => {
@@ -56,10 +53,11 @@ export default function CustomCursor() {
       }
     };
 
-    window.addEventListener('mousemove', moveCursor);
-    window.addEventListener('mouseover', handleMouseOver);
+    window.addEventListener('mousemove', moveCursor, { passive: true });
+    window.addEventListener('mouseover', handleMouseOver, { passive: true });
 
     return () => {
+      if (rafId) cancelAnimationFrame(rafId);
       window.removeEventListener('mousemove', moveCursor);
       window.removeEventListener('mouseover', handleMouseOver);
     };

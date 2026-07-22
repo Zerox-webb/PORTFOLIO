@@ -80,28 +80,15 @@ export default function ParticlesBg() {
               value: "transparent",
             },
           },
-          fpsLimit: 60,
+          fpsLimit: 120,
           interactivity: {
-            detectsOn: "window",
+            detectsOn: "canvas",
             events: {
               onHover: {
-                enable: true,
-                mode: "grab",
+                enable: false,
               },
               onClick: {
-                enable: true,
-                mode: "push",
-              },
-            },
-            modes: {
-              grab: {
-                distance: 140,
-                links: {
-                  opacity: 0.35,
-                },
-              },
-              push: {
-                quantity: 4,
+                enable: false,
               },
             },
           },
@@ -119,7 +106,7 @@ export default function ParticlesBg() {
                 default: "out",
               },
               random: true,
-              speed: 0.4,
+              speed: 0.3,
               straight: false,
             },
             number: {
@@ -128,16 +115,16 @@ export default function ParticlesBg() {
                 width: 1000,
                 height: 1000,
               },
-              value: isMobile ? 35 : 80,
+              value: isMobile ? 12 : 25,
             },
             opacity: {
-              value: { min: 0.08, max: 0.28 },
+              value: { min: 0.08, max: 0.25 },
             },
             shape: {
               type: "circle",
             },
             size: {
-              value: { min: 0.6, max: 1.8 },
+              value: { min: 0.6, max: 1.6 },
             },
           },
           detectRetina: true,

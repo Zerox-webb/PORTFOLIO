@@ -117,7 +117,7 @@ export default function About() {
 
             <div className="space-y-4 text-text-secondary font-sans leading-relaxed text-sm sm:text-base">
               <p>
-                I'm a Graduate B.Tech Information Technology student from Rayat Bahra Institute, Hoshiarpur, specializing in Machine Learning and Generative AI.
+                I'm a Graduate B.Tech Information Technology student from Rayat Bahra Group Of Institutes, Hoshiarpur, specializing in Information Technology.
               </p>
               <p>
                 From building RAG pipelines with LangChain and Llama 3, to engineering OCR-based prescription readers, I love working at the intersection of real-world problems and cutting-edge AI.
@@ -126,12 +126,34 @@ export default function About() {
                 I've achieved up to 88% model accuracy on real-world datasets and automated reporting workflows that cut turnaround time by 25%.
               </p>
               <p className="font-semibold text-white">
-                I speak three languages: Hindi, English, and Punjabi — and Python.
+                I speak three languages: Hindi, Punjabi and English.
               </p>
             </div>
 
+            {/* Target Roles Banner */}
+            <div className="p-4 rounded-xl glass-card border border-accent-cyan/30 bg-accent-cyan/5 flex flex-col sm:flex-row items-start sm:items-center gap-3 shadow-md">
+              <div className="flex items-center gap-2 shrink-0">
+                <span className="relative flex h-3 w-3">
+                  <span className="animate-ping absolute inline-flex h-full w-full rounded-full bg-emerald-400 opacity-75"></span>
+                  <span className="relative inline-flex rounded-full h-3 w-3 bg-emerald-500"></span>
+                </span>
+                <span className="font-mono text-xs uppercase tracking-wider text-accent-cyan font-bold">Actively Seeking Roles:</span>
+              </div>
+              <div className="flex flex-wrap gap-2">
+                <span className="px-2.5 py-1 rounded-md bg-accent-cyan/15 text-accent-cyan border border-accent-cyan/30 font-mono text-xs font-semibold">
+                  AI/ML Engineer
+                </span>
+                <span className="px-2.5 py-1 rounded-md bg-accent-purple/15 text-accent-purple border border-accent-purple/30 font-mono text-xs font-semibold">
+                  Data Science
+                </span>
+                <span className="px-2.5 py-1 rounded-md bg-accent-cyan/15 text-accent-cyan border border-accent-cyan/30 font-mono text-xs font-semibold">
+                  Data Analytics
+                </span>
+              </div>
+            </div>
+
             {/* Badges row */}
-            <div className="pt-6 grid grid-cols-1 sm:grid-cols-3 gap-4 border-t border-accent-cyan/10 font-mono text-xs sm:text-sm text-text-secondary">
+            <div className="pt-4 grid grid-cols-1 sm:grid-cols-3 gap-4 border-t border-accent-cyan/10 font-mono text-xs sm:text-sm text-text-secondary">
               <div className="flex items-center gap-2.5">
                 <MapPin className="w-4 h-4 text-accent-cyan shrink-0" />
                 <span>Hoshiarpur, PB, IN</span>
@@ -142,7 +164,7 @@ export default function About() {
               </div>
               <div className="flex items-center gap-2.5">
                 <Briefcase className="w-4.5 h-4.5 text-accent-mid shrink-0" />
-                <span className="text-accent-cyan">Open to roles</span>
+                <span className="text-accent-cyan font-medium">Open to roles</span>
               </div>
             </div>
           </motion.div>

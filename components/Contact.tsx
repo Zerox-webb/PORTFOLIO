@@ -16,6 +16,12 @@ export default function Contact() {
     setErrorMessage('');
     setSuccess(false);
 
+    const istTimestamp = new Date().toLocaleString('en-IN', {
+      timeZone: 'Asia/Kolkata',
+      dateStyle: 'full',
+      timeStyle: 'medium',
+    }) + ' IST';
+
     try {
       const res = await fetch('/api/contact', {
         method: 'POST',
@@ -35,7 +41,7 @@ export default function Contact() {
         setFormState({ name: '', email: '', message: '' });
         setTimeout(() => setSuccess(false), 8000);
       } else {
-        // Fallback: direct browser fetch to FormSubmit gateway
+        // Fallback: direct browser fetch to FormSubmit gateway with IST timestamp
         const directRes = await fetch('https://formsubmit.co/ajax/talkwithkaran77@gmail.com', {
           method: 'POST',
           headers: {
@@ -46,7 +52,8 @@ export default function Contact() {
             name: formState.name,
             email: formState.email,
             message: formState.message,
-            _subject: `Portfolio Message from ${formState.name}`,
+            "Submitted At (IST)": istTimestamp,
+            _subject: `Portfolio Contact: Message from ${formState.name} (${istTimestamp})`,
             _captcha: 'false',
           }),
         });
@@ -71,7 +78,8 @@ export default function Contact() {
             name: formState.name,
             email: formState.email,
             message: formState.message,
-            _subject: `Portfolio Message from ${formState.name}`,
+            "Submitted At (IST)": istTimestamp,
+            _subject: `Portfolio Contact: Message from ${formState.name} (${istTimestamp})`,
             _captcha: 'false',
           }),
         });
@@ -109,7 +117,7 @@ export default function Contact() {
             Let's build something together
           </h2>
           <p className="text-sm sm:text-base text-text-secondary">
-            I'm actively looking for AI/ML opportunities. Whether you have a role, a project, or just want to talk tech — my inbox is open.
+            I'm actively looking for roles in <span className="text-accent-cyan font-semibold">Generative AI</span>, <span className="text-accent-purple font-semibold">Data Science</span>, and <span className="text-accent-cyan font-semibold">Data Analytics</span>. Whether you have an opportunity, a project, or just want to talk tech — my inbox is open.
           </p>
         </div>
 
@@ -197,8 +205,8 @@ export default function Contact() {
             <form onSubmit={handleSubmit} className="space-y-5">
               
               {/* Name */}
-              <div className="space-y-1.5">
-                <label htmlFor="name" className="font-mono text-xs font-semibold text-text-secondary tracking-wide">
+              <div className="space-y-1.5 group">
+                <label htmlFor="name" className="font-mono text-xs font-bold text-black dark:text-zinc-200 group-focus-within:text-accent-cyan group-hover:text-accent-cyan tracking-wide transition-colors">
                   Your Name
                 </label>
                 <input
@@ -208,14 +216,14 @@ export default function Contact() {
                   required
                   value={formState.name}
                   onChange={handleInputChange}
-                  className="w-full bg-bg-card/70 border border-accent-cyan/25 focus:border-accent-cyan rounded-lg px-4 py-3 text-sm font-medium text-text-primary placeholder:text-text-muted outline-none transition-all duration-300 focus:shadow-[0_0_14px_rgba(var(--accent-cyan-rgb),0.3)] focus:bg-bg-card"
+                  className="w-full bg-bg-card/80 border border-accent-cyan/25 focus:border-accent-cyan rounded-lg px-4 py-3 text-sm font-medium text-text-primary placeholder:text-text-muted outline-none transition-all duration-300 focus:shadow-[0_0_14px_rgba(var(--accent-cyan-rgb),0.3)] focus:bg-bg-card"
                   placeholder="Full Name"
                 />
               </div>
 
               {/* Email */}
-              <div className="space-y-1.5">
-                <label htmlFor="email" className="font-mono text-xs font-semibold text-text-secondary tracking-wide">
+              <div className="space-y-1.5 group">
+                <label htmlFor="email" className="font-mono text-xs font-bold text-black dark:text-zinc-200 group-focus-within:text-accent-cyan group-hover:text-accent-cyan tracking-wide transition-colors">
                   Email Address
                 </label>
                 <input
@@ -225,14 +233,14 @@ export default function Contact() {
                   required
                   value={formState.email}
                   onChange={handleInputChange}
-                  className="w-full bg-bg-card/70 border border-accent-cyan/25 focus:border-accent-cyan rounded-lg px-4 py-3 text-sm font-medium text-text-primary placeholder:text-text-muted outline-none transition-all duration-300 focus:shadow-[0_0_14px_rgba(var(--accent-cyan-rgb),0.3)] focus:bg-bg-card"
+                  className="w-full bg-bg-card/80 border border-accent-cyan/25 focus:border-accent-cyan rounded-lg px-4 py-3 text-sm font-medium text-text-primary placeholder:text-text-muted outline-none transition-all duration-300 focus:shadow-[0_0_14px_rgba(var(--accent-cyan-rgb),0.3)] focus:bg-bg-card"
                   placeholder="Your Email address"
                 />
               </div>
 
               {/* Message */}
-              <div className="space-y-1.5">
-                <label htmlFor="message" className="font-mono text-xs font-semibold text-text-secondary tracking-wide">
+              <div className="space-y-1.5 group">
+                <label htmlFor="message" className="font-mono text-xs font-bold text-black dark:text-zinc-200 group-focus-within:text-accent-cyan group-hover:text-accent-cyan tracking-wide transition-colors">
                   Message
                 </label>
                 <textarea
@@ -242,7 +250,7 @@ export default function Contact() {
                   rows={4}
                   value={formState.message}
                   onChange={handleInputChange}
-                  className="w-full bg-bg-card/70 border border-accent-cyan/25 focus:border-accent-cyan rounded-lg px-4 py-3 text-sm font-medium text-text-primary placeholder:text-text-muted outline-none transition-all duration-300 focus:shadow-[0_0_14px_rgba(var(--accent-cyan-rgb),0.3)] focus:bg-bg-card resize-none"
+                  className="w-full bg-bg-card/80 border border-accent-cyan/25 focus:border-accent-cyan rounded-lg px-4 py-3 text-sm font-medium text-text-primary placeholder:text-text-muted outline-none transition-all duration-300 focus:shadow-[0_0_14px_rgba(var(--accent-cyan-rgb),0.3)] focus:bg-bg-card resize-none"
                   placeholder="How can I help you?"
                 />
               </div>
