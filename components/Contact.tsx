@@ -114,10 +114,10 @@ export default function Contact() {
             CONTACT
           </span>
           <h2 className="text-3xl sm:text-4xl md:text-5xl font-bold font-display tracking-tight text-text-primary">
-            Let's build something together
+            Let&apos;s build something together
           </h2>
           <p className="text-sm sm:text-base text-text-secondary">
-            I'm actively looking for roles in <span className="text-accent-cyan font-semibold">Generative AI</span>, <span className="text-accent-purple font-semibold">Data Science</span>, and <span className="text-accent-cyan font-semibold">Data Analytics</span>. Whether you have an opportunity, a project, or just want to talk tech — my inbox is open.
+            I&apos;m actively looking for roles in <span className="text-accent-cyan font-semibold">Generative AI</span>, <span className="text-accent-purple font-semibold">Data Science</span>, and <span className="text-accent-cyan font-semibold">Data Analytics</span>. Whether you have an opportunity, a project, or just want to talk tech — my inbox is open.
           </p>
         </div>
 

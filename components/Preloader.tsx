@@ -4,36 +4,36 @@ import React, { useEffect, useState } from 'react';
 import { motion, AnimatePresence } from 'framer-motion';
 import { Brain, Cpu, Sparkles, Network, Database, Terminal, FastForward, Activity, Zap, Layers, Binary, ShieldCheck } from 'lucide-react';
 
+const aiLoadingSteps = [
+  { title: "INITIALIZING NEURAL NETWORK...", detail: "Allocating CUDA Tensors & Model Weights (8B Params)" },
+  { title: "CONNECTING RAG & VECTOR PIPELINE...", detail: "Indexing Llama-3 & LangChain Embeddings (1536-dim)" },
+  { title: "COMPILING PREDICTIVE ML MODELS...", detail: "Evaluating Precision & Recall (88% Accuracy Benchmark)" },
+  { title: "SYNCHRONIZING ANALYTICS ENGINE...", detail: "Mounting Power BI & Real-Time Data Streams" },
+  { title: "NEURAL AGENT ONLINE // READY", detail: "Karan's AI Portfolio Fully Loaded" }
+];
+
+const aiTerminalLogs = [
+  "> torch.cuda.set_device('NVIDIA_RTX_3090')",
+  "> model = AutoModelForCausalLM.from_pretrained('meta-llama/Llama-3-8B')",
+  "> vector_store.connect(index='kkm_portfolio_embeddings')",
+  "> rag_retriever.query(top_k=5, reranker='cross-encoder')",
+  "> eval_metrics = { 'accuracy': 0.884, 'f1_score': 0.892 }",
+  "> ai_agent.launch(interface='portfolio_v2.6')"
+];
+
+const aiTelemetries = [
+  { label: "PARMS", val: "8B_LLAMA3" },
+  { label: "EMBEDDINGS", val: "1536_DIM" },
+  { label: "ATTENTION", val: "MULTI_HEAD" },
+  { label: "QUANT", val: "INT4_CUDA" }
+];
+
 export default function Preloader() {
   const [loading, setLoading] = useState(true);
   const [isExiting, setIsExiting] = useState(false);
   const [progress, setProgress] = useState(0);
   const [textIndex, setTextIndex] = useState(0);
   const [currentLog, setCurrentLog] = useState(0);
-
-  const aiLoadingSteps = [
-    { title: "INITIALIZING NEURAL NETWORK...", detail: "Allocating CUDA Tensors & Model Weights (8B Params)" },
-    { title: "CONNECTING RAG & VECTOR PIPELINE...", detail: "Indexing Llama-3 & LangChain Embeddings (1536-dim)" },
-    { title: "COMPILING PREDICTIVE ML MODELS...", detail: "Evaluating Precision & Recall (88% Accuracy Benchmark)" },
-    { title: "SYNCHRONIZING ANALYTICS ENGINE...", detail: "Mounting Power BI & Real-Time Data Streams" },
-    { title: "NEURAL AGENT ONLINE // READY", detail: "Karan's AI Portfolio Fully Loaded" }
-  ];
-
-  const aiTerminalLogs = [
-    "> torch.cuda.set_device('NVIDIA_RTX_3090')",
-    "> model = AutoModelForCausalLM.from_pretrained('meta-llama/Llama-3-8B')",
-    "> vector_store.connect(index='kkm_portfolio_embeddings')",
-    "> rag_retriever.query(top_k=5, reranker='cross-encoder')",
-    "> eval_metrics = { 'accuracy': 0.884, 'f1_score': 0.892 }",
-    "> ai_agent.launch(interface='portfolio_v2.6')"
-  ];
-
-  const aiTelemetries = [
-    { label: "PARMS", val: "8B_LLAMA3" },
-    { label: "EMBEDDINGS", val: "1536_DIM" },
-    { label: "ATTENTION", val: "MULTI_HEAD" },
-    { label: "QUANT", val: "INT4_CUDA" }
-  ];
 
   // SVG Circle Parameters
   const size = 270;

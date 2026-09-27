@@ -1,3 +1,4 @@
+import dynamic from 'next/dynamic';
 import Navbar from '@/components/Navbar';
 import Hero from '@/components/Hero';
 import About from '@/components/About';
@@ -8,9 +9,11 @@ import Certifications from '@/components/Certifications';
 import Education from '@/components/Education';
 import Contact from '@/components/Contact';
 import Footer from '@/components/Footer';
-import ParticlesBg from '@/components/ParticlesBg';
-import StyleSettings from '@/components/StyleSettings';
-import AIChatbot from '@/components/AIChatbot';
+
+// Dynamically import heavy client-only visual and interactive modules to minimize critical JS bundle
+const ParticlesBg = dynamic(() => import('@/components/ParticlesBg'), { ssr: false });
+const StyleSettings = dynamic(() => import('@/components/StyleSettings'), { ssr: false });
+const AIChatbot = dynamic(() => import('@/components/AIChatbot'), { ssr: false });
 
 export default function Home() {
   return (
@@ -34,8 +37,8 @@ export default function Home() {
         <Skills />
         <Projects />
         <Experience />
-        <Certifications />
         <Education />
+        <Certifications />
         <Contact />
       </div>
       

@@ -1,11 +1,191 @@
 'use client';
 
-import React, { useState, useEffect } from 'react';
+import React, { useState, useEffect, useRef, useCallback } from 'react';
 import { motion } from 'framer-motion';
 import { MapPin, GraduationCap, Briefcase, Award, FolderGit, Clock } from 'lucide-react';
 
 export default function About() {
   const [isGlowing, setIsGlowing] = useState(false);
+  const [isDragging, setIsDragging] = useState(false);
+
+  // References for zero-jank direct DOM updates and physics tracking
+  const avatarRef = useRef<HTMLDivElement>(null);
+  const spinnerRef = useRef<HTMLDivElement>(null);
+  const rotationRef = useRef(0);
+  const velocityRef = useRef(0);
+  const isDraggingRef = useRef(false);
+  const centerRef = useRef({ x: 0, y: 0 });
+  const lastAngleRef = useRef(0);
+  const lastTimeRef = useRef(0);
+  const recentMovesRef = useRef<{ degPerFrame: number; time: number }[]>([]);
+  const rafIdRef = useRef<number | null>(null);
+  const idleDirectionRef = useRef(1); // 1 = clockwise, -1 = counter-clockwise
+
+  // Physics constants
+  const FRICTION = 0.975;
+  const IDLE_SPEED = 0.08; // extremely subtle idle rotation drift (~4.8 deg/sec)
+  const MAX_VELOCITY = 45; // clamp max angular velocity (~2700 deg/sec)
+
+  // Direct GPU transform update on the spinner DOM node (zero React virtual DOM re-renders)
+  const updateTransform = (deg: number) => {
+    if (spinnerRef.current) {
+      spinnerRef.current.style.transform = `rotate(${deg}deg)`;
+    }
+  };
+
+  // requestAnimationFrame momentum & idle loop
+  const startAnimationLoop = useCallback(() => {
+    if (rafIdRef.current) {
+      cancelAnimationFrame(rafIdRef.current);
+    }
+
+    const loop = () => {
+      if (isDraggingRef.current) return;
+
+      const prefersReducedMotion =
+        typeof window !== 'undefined' &&
+        window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+      // Momentum deceleration phase
+      if (Math.abs(velocityRef.current) > (prefersReducedMotion ? 0.02 : IDLE_SPEED)) {
+        rotationRef.current += velocityRef.current;
+        velocityRef.current *= FRICTION;
+        updateTransform(rotationRef.current);
+        rafIdRef.current = requestAnimationFrame(loop);
+      } else if (!prefersReducedMotion) {
+        // Smoothly settle into subtle idle drift preserving spin direction
+        rotationRef.current += IDLE_SPEED * idleDirectionRef.current;
+        updateTransform(rotationRef.current);
+        rafIdRef.current = requestAnimationFrame(loop);
+      } else {
+        rafIdRef.current = null;
+      }
+    };
+
+    rafIdRef.current = requestAnimationFrame(loop);
+  }, []);
+
+  // Start subtle idle loop on mount, clean up on unmount
+  useEffect(() => {
+    startAnimationLoop();
+    return () => {
+      if (rafIdRef.current) {
+        cancelAnimationFrame(rafIdRef.current);
+      }
+    };
+  }, [startAnimationLoop]);
+
+  const handlePointerDown = (e: React.PointerEvent<HTMLDivElement>) => {
+    // Only respond to primary click/touch
+    if (e.button !== 0 && e.pointerType === 'mouse') return;
+
+    // Immediately stop ongoing momentum or idle animation
+    if (rafIdRef.current) {
+      cancelAnimationFrame(rafIdRef.current);
+      rafIdRef.current = null;
+    }
+    velocityRef.current = 0;
+
+    try {
+      e.currentTarget.setPointerCapture(e.pointerId);
+    } catch {
+      // safe fallback for older browsers
+    }
+
+    const rect = avatarRef.current?.getBoundingClientRect();
+    if (!rect) return;
+
+    centerRef.current = {
+      x: rect.left + rect.width / 2,
+      y: rect.top + rect.height / 2,
+    };
+
+    const dx = e.clientX - centerRef.current.x;
+    const dy = e.clientY - centerRef.current.y;
+    lastAngleRef.current = Math.atan2(dy, dx) * (180 / Math.PI);
+    lastTimeRef.current = performance.now();
+    recentMovesRef.current = [];
+    isDraggingRef.current = true;
+    setIsDragging(true);
+  };
+
+  const handlePointerMove = (e: React.PointerEvent<HTMLDivElement>) => {
+    if (!isDraggingRef.current) return;
+
+    const dx = e.clientX - centerRef.current.x;
+    const dy = e.clientY - centerRef.current.y;
+    if (dx === 0 && dy === 0) return;
+
+    const currentAngle = Math.atan2(dy, dx) * (180 / Math.PI);
+    let deltaAngle = currentAngle - lastAngleRef.current;
+
+    // Correct wrap-around jump across the -180 / +180 boundary
+    while (deltaAngle > 180) deltaAngle -= 360;
+    while (deltaAngle < -180) deltaAngle += 360;
+
+    rotationRef.current += deltaAngle;
+    updateTransform(rotationRef.current);
+
+    const now = performance.now();
+    const dt = now - lastTimeRef.current;
+    if (dt > 0) {
+      // Angular velocity normalized to 60fps frame delta (~16.67ms)
+      const degPerFrame = (deltaAngle / dt) * 16.67;
+      recentMovesRef.current.push({ degPerFrame, time: now });
+      // Keep last 80ms window of moves to accurately capture release flick
+      recentMovesRef.current = recentMovesRef.current.filter((m) => now - m.time < 80);
+    }
+
+    if (deltaAngle !== 0) {
+      idleDirectionRef.current = deltaAngle > 0 ? 1 : -1;
+    }
+
+    lastAngleRef.current = currentAngle;
+    lastTimeRef.current = now;
+  };
+
+  const handlePointerUp = (e: React.PointerEvent<HTMLDivElement>) => {
+    if (!isDraggingRef.current) return;
+    isDraggingRef.current = false;
+    setIsDragging(false);
+
+    try {
+      e.currentTarget.releasePointerCapture(e.pointerId);
+    } catch {
+      // safe fallback
+    }
+
+    const now = performance.now();
+    const recent = recentMovesRef.current.filter((m) => now - m.time < 80);
+    let releaseVelocity = 0;
+    if (recent.length > 0) {
+      const sum = recent.reduce((acc, m) => acc + m.degPerFrame, 0);
+      releaseVelocity = sum / recent.length;
+    }
+
+    if (releaseVelocity !== 0) {
+      idleDirectionRef.current = releaseVelocity > 0 ? 1 : -1;
+    }
+
+    const prefersReducedMotion =
+      typeof window !== 'undefined' &&
+      window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+    if (prefersReducedMotion) {
+      velocityRef.current = 0;
+      return;
+    }
+
+    // Clamp velocity and launch momentum RAF loop
+    velocityRef.current = Math.max(-MAX_VELOCITY, Math.min(MAX_VELOCITY, releaseVelocity));
+    startAnimationLoop();
+  };
+
+  const handlePointerLeave = (e: React.PointerEvent<HTMLDivElement>) => {
+    if (isDraggingRef.current && !e.currentTarget.hasPointerCapture?.(e.pointerId)) {
+      handlePointerUp(e);
+    }
+  };
 
   useEffect(() => {
     const handleHoverChange = (e: any) => {
@@ -47,8 +227,89 @@ export default function About() {
                   : ''
               }`}
             >
-              <div className="w-48 h-48 md:w-56 md:h-56 rounded-full bg-gradient-to-tr from-accent-cyan to-accent-purple flex items-center justify-center shadow-lg shadow-black/40">
-                <span className="font-display font-bold text-5xl md:text-6xl text-white tracking-wide">KARAN</span>
+              {/* Circular Avatar Spinner Container */}
+              <div
+                ref={avatarRef}
+                onPointerDown={handlePointerDown}
+                onPointerMove={handlePointerMove}
+                onPointerUp={handlePointerUp}
+                onPointerCancel={handlePointerUp}
+                onPointerLeave={handlePointerLeave}
+                title="Drag or swipe to spin"
+                aria-label="Interactive dial spinner, drag to spin"
+                className={`w-48 h-48 md:w-56 md:h-56 rounded-full relative overflow-hidden select-none touch-none flex items-center justify-center transition-all duration-300 ${
+                  isDragging
+                    ? 'cursor-grabbing scale-[1.03] shadow-[0_0_35px_rgba(var(--accent-cyan-rgb),0.55)]'
+                    : 'cursor-grab shadow-lg shadow-black/40 hover:shadow-[0_0_22px_rgba(var(--accent-cyan-rgb),0.3)]'
+                }`}
+              >
+                {/* Rotating Spinner (Gradient + Decorative Elements Rotate Together) */}
+                <div
+                  ref={spinnerRef}
+                  className="absolute inset-0 rounded-full w-full h-full will-change-transform pointer-events-none"
+                  style={{ transform: 'rotate(0deg)' }}
+                >
+                  {/* Base Cyan-to-Purple Gradient */}
+                  <div className="absolute inset-0 rounded-full bg-gradient-to-tr from-accent-cyan to-accent-purple" />
+
+                  {/* Rotating Conic Gradient Shimmer */}
+                  <div
+                    className="absolute inset-0 rounded-full opacity-40 mix-blend-overlay"
+                    style={{
+                      background: `conic-gradient(from 0deg, rgba(255, 255, 255, 0.6) 0deg, transparent 50deg, rgba(var(--accent-cyan-rgb), 0.4) 180deg, rgba(var(--accent-purple-rgb), 0.5) 270deg, rgba(255, 255, 255, 0.6) 360deg)`,
+                    }}
+                  />
+
+                  {/* Layered Radial Vignette & Shading */}
+                  <div
+                    className="absolute inset-0 rounded-full"
+                    style={{
+                      background: 'radial-gradient(circle at center, rgba(0, 0, 0, 0.18) 0%, transparent 60%, rgba(0, 0, 0, 0.35) 100%)',
+                    }}
+                  />
+
+                  {/* Concentric Decorative Rings */}
+                  <div className="absolute inset-2 md:inset-2.5 rounded-full border border-white/25" />
+                  <div className="absolute inset-3.5 md:inset-4 rounded-full border border-dashed border-white/20" />
+                  <div className="absolute inset-7 md:inset-8 rounded-full border border-white/10" />
+
+                  {/* Circumference Ticks & Dots SVG */}
+                  <svg className="absolute inset-0 w-full h-full opacity-40" viewBox="0 0 100 100">
+                    {/* 24 Perimeter Ticks */}
+                    {Array.from({ length: 24 }).map((_, i) => (
+                      <line
+                        key={`tick-${i}`}
+                        x1="50"
+                        y1="2.5"
+                        x2="50"
+                        y2={i % 6 === 0 ? '8.5' : i % 2 === 0 ? '6.5' : '4.5'}
+                        stroke="currentColor"
+                        strokeWidth={i % 6 === 0 ? '1.4' : '0.75'}
+                        className="text-white"
+                        transform={`rotate(${i * 15} 50 50)`}
+                      />
+                    ))}
+                    {/* 4 Cardinal Accent Dots */}
+                    {[0, 90, 180, 270].map((deg) => (
+                      <circle
+                        key={`dot-${deg}`}
+                        cx="50"
+                        cy="10.5"
+                        r="1.2"
+                        fill="white"
+                        transform={`rotate(${deg} 50 50)`}
+                      />
+                    ))}
+                  </svg>
+
+                  {/* Primary Highlight Indicator Tick at 12 o'clock */}
+                  <div className="absolute top-1.5 left-1/2 -translate-x-1/2 w-1.5 h-3 rounded-full bg-white shadow-[0_0_10px_2px_rgba(255,255,255,0.95)]" />
+                </div>
+
+                {/* Name - Perfectly centered, fixed upright and readable at all times */}
+                <span className="relative z-20 font-display font-bold text-5xl md:text-6xl text-white tracking-wide select-none pointer-events-none drop-shadow-[0_3px_12px_rgba(0,0,0,0.6)]">
+                  KARAN
+                </span>
               </div>
             </div>
 
@@ -93,7 +354,7 @@ export default function About() {
               <Clock className="w-4 h-4 text-accent-mid" />
               <div className="flex flex-col text-left">
                 <span className="font-mono text-[10px] text-text-secondary leading-none">Graduation</span>
-                <span className="font-mono text-xs font-bold text-white mt-1">B.Tech, 2026</span>
+                <span className="font-mono text-xs font-bold text-accent-mid mt-1">B.Tech, 2026</span>
               </div>
             </motion.div>
           </motion.div>
@@ -117,15 +378,15 @@ export default function About() {
 
             <div className="space-y-4 text-text-secondary font-sans leading-relaxed text-sm sm:text-base">
               <p>
-                I'm a Graduate B.Tech Information Technology student from Rayat Bahra Group Of Institutes, Hoshiarpur, specializing in Information Technology.
+                I&apos;m a Graduate B.Tech Information Technology student from Rayat Bahra Group Of Institutes, Hoshiarpur, specializing in Information Technology.
               </p>
               <p>
                 From building RAG pipelines with LangChain and Llama 3, to engineering OCR-based prescription readers, I love working at the intersection of real-world problems and cutting-edge AI.
               </p>
               <p>
-                I've achieved up to 88% model accuracy on real-world datasets and automated reporting workflows that cut turnaround time by 25%.
+                I&apos;ve achieved up to 88% model accuracy on real-world datasets and automated reporting workflows that cut turnaround time by 25%.
               </p>
-              <p className="font-semibold text-white">
+              <p className="font-semibold text-text-primary">
                 I speak three languages: Hindi, Punjabi and English.
               </p>
             </div>

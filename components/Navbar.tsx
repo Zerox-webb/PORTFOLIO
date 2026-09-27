@@ -11,6 +11,8 @@ const navLinks = [
   { name: 'Skills', href: '#skills' },
   { name: 'Projects', href: '#projects' },
   { name: 'Experience', href: '#experience' },
+  { name: 'Education', href: '#education' },
+  { name: 'Certifications', href: '#certifications' },
   { name: 'Contact', href: '#contact' },
 ];
 
@@ -26,12 +28,19 @@ export default function Navbar() {
     window.dispatchEvent(event);
   };
 
-  // Handle scroll class change
+  // Throttled scroll listener toggling boolean state at 50px
   useEffect(() => {
+    let ticking = false;
     const handleScroll = () => {
-      setScrolled(window.scrollY > 80);
+      if (!ticking) {
+        window.requestAnimationFrame(() => {
+          setScrolled(window.scrollY > 50);
+          ticking = false;
+        });
+        ticking = true;
+      }
     };
-    window.addEventListener('scroll', handleScroll);
+    window.addEventListener('scroll', handleScroll, { passive: true });
     return () => window.removeEventListener('scroll', handleScroll);
   }, []);
 
@@ -40,7 +49,7 @@ export default function Navbar() {
     const sections = navLinks.map((link) => document.querySelector(link.href));
     const observerOptions = {
       root: null,
-      rootMargin: '-30% 0px -60% 0px', // Trigger when section is in the middle of viewport
+      rootMargin: '-30% 0px -60% 0px',
       threshold: 0,
     };
 
@@ -67,6 +76,10 @@ export default function Navbar() {
   const handleLinkClick = (e: React.MouseEvent<HTMLAnchorElement>, href: string) => {
     e.preventDefault();
     setIsOpen(false);
+    if (href === '#hero' || href === '#') {
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+      return;
+    }
     const target = document.querySelector(href);
     if (target) {
       target.scrollIntoView({ behavior: 'smooth' });
@@ -78,23 +91,56 @@ export default function Navbar() {
       {/* Top Scroll Progress Indicator */}
       <motion.div
         style={{ scaleX: scrollYProgress }}
-        className="fixed top-0 left-0 right-0 h-[3px] bg-gradient-to-r from-accent-cyan to-accent-purple origin-left z-50 pointer-events-none"
+        className="fixed top-0 left-0 right-0 h-[2.5px] bg-gradient-to-r from-accent-cyan via-accent-mid to-accent-purple origin-left z-50 pointer-events-none"
       />
-      <header
-        className={`fixed top-0 left-0 right-0 z-40 transition-all duration-300 ${
-          scrolled
-            ? 'py-4 bg-bg-primary/85 backdrop-blur-[20px] border-b border-accent-cyan/10 shadow-[0_4px_30px_rgba(0,0,0,0.4)]'
-            : 'py-6 bg-transparent border-b border-transparent'
-        }`}
-      >
-        <div className="max-w-7xl mx-auto px-6 flex items-center justify-between">
-          {/* Logo */}
-          <a href="#" className="font-mono text-xl font-bold text-accent-cyan tracking-wider select-none">
-            &lt; KARAN KUMAR MOTTON &gt;
-          </a>
 
-          {/* Desktop Nav Links */}
-          <nav className="hidden md:flex items-center space-x-8">
+      {/* Floating Glassmorphic Pill Header */}
+      <motion.header
+        initial={{ y: -16, opacity: 0 }}
+        animate={{ y: 0, opacity: 1 }}
+        transition={{ duration: 0.7, delay: 0.8, ease: [0.16, 1, 0.3, 1] }}
+        className="fixed top-4 sm:top-6 inset-x-0 z-40 flex justify-center pointer-events-none px-4 sm:px-6 lg:px-8"
+      >
+        <div
+          className={`pointer-events-auto relative w-full max-w-6xl xl:max-w-7xl rounded-2xl transition-all duration-300 ease-out flex items-center justify-between backdrop-blur-xl border border-accent-cyan/35 dark:border-accent-cyan/30 ${
+            scrolled
+              ? 'py-2 px-5 sm:px-8 lg:px-10 bg-bg-card/90 shadow-2xl'
+              : 'py-2.5 sm:py-3.5 px-6 sm:px-9 lg:px-11 bg-bg-card/75 shadow-xl'
+          }`}
+          style={{
+            boxShadow: scrolled
+              ? '0 0 35px 2px rgba(var(--accent-cyan-rgb), 0.32), 0 0 15px 0px rgba(var(--accent-cyan-rgb), 0.22), inset 0 1px 0 0 rgba(var(--accent-cyan-rgb), 0.45), 0 16px 36px -10px rgba(0, 0, 0, 0.4)'
+              : '0 0 45px 3px rgba(var(--accent-cyan-rgb), 0.28), 0 0 20px 0px rgba(var(--accent-cyan-rgb), 0.18), inset 0 1px 0 0 rgba(var(--accent-cyan-rgb), 0.35), 0 12px 30px -10px rgba(0, 0, 0, 0.25)',
+          }}
+        >
+          {/* Overall Ambient Glow Aura */}
+          <div
+            aria-hidden="true"
+            className="absolute -inset-[2px] rounded-2xl bg-gradient-to-r from-accent-cyan/35 via-accent-mid/20 to-accent-purple/35 blur-xl opacity-75 dark:opacity-85 pointer-events-none -z-10 transition-opacity duration-300"
+          />
+          <div
+            aria-hidden="true"
+            className="absolute -inset-[1px] rounded-2xl bg-accent-cyan/25 blur-md opacity-90 pointer-events-none -z-10 transition-opacity duration-300"
+          />
+
+          {/* ZONE 1: Logo / Wordmark */}
+          <div className="flex items-center">
+            <a
+              href="#hero"
+              onClick={(e) => handleLinkClick(e, '#hero')}
+              className="group flex items-center gap-1 font-mono text-xs sm:text-sm tracking-wider uppercase select-none transition-all duration-200 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent-cyan/80 focus-visible:ring-offset-2 focus-visible:ring-offset-bg-primary rounded-lg py-1 px-1.5"
+              aria-label="Karan Kumar Motton - Home"
+            >
+              <span className="text-accent-cyan/60 transition-colors duration-200 group-hover:text-accent-cyan font-bold">&lt;</span>
+              <span className="font-bold text-text-primary tracking-widest transition-colors duration-200 group-hover:text-accent-cyan">
+                KARAN.KM
+              </span>
+              <span className="text-accent-cyan/60 transition-colors duration-200 group-hover:text-accent-cyan font-bold">&gt;</span>
+            </a>
+          </div>
+
+          {/* ZONE 2: Center Nav Links */}
+          <nav aria-label="Primary" className="hidden lg:flex items-center space-x-2 xl:space-x-3">
             {navLinks.map((link) => {
               const isActive = activeSection === link.href.substring(1);
               return (
@@ -102,137 +148,141 @@ export default function Navbar() {
                   key={link.name}
                   href={link.href}
                   onClick={(e) => handleLinkClick(e, link.href)}
-                  className={`group relative py-1 text-sm font-medium transition-colors duration-300 font-sans tracking-wide ${
-                    isActive ? 'text-accent-cyan' : 'text-text-secondary hover:text-accent-cyan'
+                  className={`relative px-3.5 py-1.5 text-xs xl:text-sm font-medium transition-colors duration-200 ease-out focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent-cyan/80 focus-visible:ring-offset-2 focus-visible:ring-offset-bg-primary rounded-xl ${
+                    isActive
+                      ? 'text-accent-cyan font-semibold'
+                      : 'text-text-secondary hover:text-text-primary hover:bg-accent-cyan/5'
                   }`}
                 >
-                  {link.name}
-                  {/* Sliding Underline hover effect */}
-                  <span
-                    className={`absolute bottom-0 left-0 w-full h-[2px] bg-accent-cyan transform transition-transform duration-300 origin-left ${
-                      isActive ? 'scale-x-100' : 'scale-x-0 group-hover:scale-x-100'
-                    }`}
-                  />
+                  <span className="relative z-10">{link.name}</span>
+                  {isActive && (
+                    <motion.span
+                      layoutId="activeNavIndicator"
+                      className="absolute inset-0 rounded-xl bg-accent-cyan/10 border border-accent-cyan/25 shadow-[inset_0_1px_0_0_rgba(var(--accent-cyan-rgb),0.2),0_0_12px_rgba(var(--accent-cyan-rgb),0.1)] -z-0"
+                      transition={{ type: 'spring', stiffness: 380, damping: 30 }}
+                    />
+                  )}
                 </a>
               );
             })}
           </nav>
 
-          {/* Theme & Download Buttons */}
-          <div className="hidden md:flex items-center gap-4">
+          {/* ZONE 3: Theme Toggle & Resume CTA */}
+          <div className="hidden lg:flex items-center gap-3.5">
             {/* Theme Toggle Button */}
             <Magnetic>
               <button
                 onClick={toggleThemeMode}
-                className="w-10 h-10 flex items-center justify-center rounded-full border border-accent-cyan/20 text-accent-cyan hover:border-accent-cyan/50 hover:bg-accent-cyan/5 shadow-[0_0_10px_rgba(var(--accent-cyan-rgb),0.05)] transition-all duration-300 focus:outline-none"
+                className="w-9 h-9 flex items-center justify-center rounded-xl bg-bg-secondary/70 border border-[var(--border-glow)] text-text-secondary hover:text-accent-cyan hover:bg-accent-cyan/10 hover:border-accent-cyan/30 transition-all duration-200 hover:scale-[1.03] active:scale-[0.97] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent-cyan/80 focus-visible:ring-offset-2 focus-visible:ring-offset-bg-primary shadow-[inset_0_1px_0_0_rgba(var(--accent-cyan-rgb),0.08)]"
                 aria-label="Toggle Theme Mode"
               >
                 <AnimatePresence mode="wait" initial={false}>
                   <motion.div
                     key={themeMode}
-                    initial={{ y: -10, opacity: 0, rotate: -45 }}
+                    initial={{ y: -6, opacity: 0, rotate: -45 }}
                     animate={{ y: 0, opacity: 1, rotate: 0 }}
-                    exit={{ y: 10, opacity: 0, rotate: 45 }}
-                    transition={{ duration: 0.2 }}
+                    exit={{ y: 6, opacity: 0, rotate: 45 }}
+                    transition={{ duration: 0.18 }}
                   >
                     {themeMode === 'dark' ? (
-                      <Sun className="w-4 h-4" />
+                      <Sun className="w-4 h-4 text-accent-cyan" />
                     ) : (
-                      <Moon className="w-4 h-4" />
+                      <Moon className="w-4 h-4 text-accent-purple" />
                     )}
                   </motion.div>
                 </AnimatePresence>
               </button>
             </Magnetic>
 
-            {/* Download Resume Button */}
+            {/* Resume Link CTA Pill */}
             <Magnetic>
               <a
                 href="/assets/resume/Karan_Kumar_Motton_Resume.pdf"
                 download
                 onMouseEnter={() => dispatchGlowEvent(true)}
                 onMouseLeave={() => dispatchGlowEvent(false)}
-                className="shimmer-btn flex items-center gap-2 px-5 py-2.5 rounded-full text-xs font-mono font-medium text-accent-cyan border border-accent-cyan hover:bg-accent-cyan/5 shadow-[0_0_15px_rgba(255,159,28,0.1)] hover:shadow-[0_0_20px_rgba(var(--accent-cyan-rgb),0.3)] transition-all duration-300"
+                className="group flex items-center gap-2 px-3.5 py-1.5 rounded-xl font-mono text-xs font-semibold text-accent-cyan hover:text-text-primary bg-accent-cyan/10 hover:bg-accent-cyan/20 border border-accent-cyan/30 hover:border-accent-cyan/50 transition-all duration-200 hover:scale-[1.03] active:scale-[0.98] shadow-[inset_0_1px_0_0_rgba(var(--accent-cyan-rgb),0.25),0_0_12px_rgba(var(--accent-cyan-rgb),0.1)] hover:shadow-[0_0_18px_rgba(var(--accent-cyan-rgb),0.25)] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent-cyan/80 focus-visible:ring-offset-2 focus-visible:ring-offset-bg-primary"
+                aria-label="Download Resume"
               >
-                <ArrowDownToLine className="w-3.5 h-3.5" />
-                Download Resume
+                <span className="w-1.5 h-1.5 rounded-full bg-accent-cyan shadow-[0_0_8px_var(--accent-cyan)] group-hover:scale-125 transition-transform duration-200" />
+                <span>Resume</span>
+                <ArrowDownToLine className="w-3.5 h-3.5 text-accent-cyan/80 group-hover:text-accent-cyan transition-colors duration-150" />
               </a>
             </Magnetic>
           </div>
 
-          {/* Hamburger Menu Icon */}
-          <button
-            onClick={() => setIsOpen(!isOpen)}
-            className="md:hidden p-2 text-text-secondary hover:text-accent-cyan transition-colors duration-300 focus:outline-none"
-            aria-label="Toggle Menu"
-          >
-            {isOpen ? <X className="w-6 h-6" /> : <Menu className="w-6 h-6" />}
-          </button>
-        </div>
-      </header>
+          {/* Mobile Right Controls: Theme + Menu Trigger */}
+          <div className="flex items-center gap-2 lg:hidden">
+            <button
+              onClick={toggleThemeMode}
+              className="w-8 h-8 flex items-center justify-center rounded-xl bg-bg-secondary/70 border border-[var(--border-glow)] text-text-secondary hover:text-accent-cyan transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent-cyan/80"
+              aria-label="Toggle Theme Mode"
+            >
+              {themeMode === 'dark' ? (
+                <Sun className="w-3.5 h-3.5 text-accent-cyan" />
+              ) : (
+                <Moon className="w-3.5 h-3.5 text-accent-purple" />
+              )}
+            </button>
 
-      {/* Mobile Menu Overlay */}
+            <button
+              onClick={() => setIsOpen(!isOpen)}
+              className="p-1.5 rounded-xl bg-bg-secondary/70 border border-[var(--border-glow)] text-text-primary hover:text-accent-cyan transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent-cyan/80"
+              aria-label="Toggle Menu"
+              aria-expanded={isOpen}
+            >
+              {isOpen ? <X className="w-5 h-5 text-accent-cyan" /> : <Menu className="w-5 h-5" />}
+            </button>
+          </div>
+        </div>
+      </motion.header>
+
+      {/* Mobile Floating Glass Menu Overlay */}
       <AnimatePresence>
         {isOpen && (
           <motion.div
-            initial={{ opacity: 0, y: -20 }}
-            animate={{ opacity: 1, y: 0 }}
-            exit={{ opacity: 0, y: -20 }}
-            transition={{ duration: 0.3 }}
-            className="fixed inset-0 z-30 md:hidden flex flex-col justify-center items-center bg-bg-primary/98 backdrop-blur-md px-6 pt-20"
+            initial={{ opacity: 0, y: -12, scale: 0.98 }}
+            animate={{ opacity: 1, y: 0, scale: 1 }}
+            exit={{ opacity: 0, y: -12, scale: 0.98 }}
+            transition={{ duration: 0.25, ease: [0.16, 1, 0.3, 1] }}
+            className="fixed inset-x-4 top-20 sm:top-24 z-30 lg:hidden max-w-lg mx-auto rounded-2xl bg-bg-card/95 backdrop-blur-2xl border border-accent-cyan/30 shadow-2xl p-6 flex flex-col items-center gap-5"
+            style={{
+              boxShadow: '0 0 35px 2px rgba(var(--accent-cyan-rgb), 0.25), inset 0 1px 0 0 rgba(var(--accent-cyan-rgb), 0.3), 0 20px 40px -15px rgba(0, 0, 0, 0.6)',
+            }}
           >
-            <nav className="flex flex-col items-center space-y-6 mb-8 w-full">
-              {navLinks.map((link, idx) => (
-                <motion.a
-                  initial={{ opacity: 0, y: 15 }}
-                  animate={{ opacity: 1, y: 0 }}
-                  transition={{ delay: idx * 0.1 }}
-                  key={link.name}
-                  href={link.href}
-                  onClick={(e) => handleLinkClick(e, link.href)}
-                  className={`text-xl font-medium tracking-wider transition-colors ${
-                    activeSection === link.href.substring(1) ? 'text-accent-cyan' : 'text-text-secondary hover:text-accent-cyan'
-                  }`}
-                >
-                  {link.name}
-                </motion.a>
-              ))}
+            <nav aria-label="Mobile Navigation" className="flex flex-col items-center space-y-2 w-full">
+              {navLinks.map((link) => {
+                const isActive = activeSection === link.href.substring(1);
+                return (
+                  <a
+                    key={link.name}
+                    href={link.href}
+                    onClick={(e) => handleLinkClick(e, link.href)}
+                    className={`w-full text-center py-2.5 px-4 rounded-xl text-sm font-medium transition-all duration-150 ${
+                      isActive
+                        ? 'text-accent-cyan bg-accent-cyan/15 border border-accent-cyan/30 font-semibold shadow-[0_0_12px_rgba(var(--accent-cyan-rgb),0.12)]'
+                        : 'text-text-secondary hover:text-text-primary hover:bg-accent-cyan/5'
+                    }`}
+                  >
+                    {link.name}
+                  </a>
+                );
+              })}
             </nav>
 
-            <motion.div
-              initial={{ opacity: 0, scale: 0.9 }}
-              animate={{ opacity: 1, scale: 1 }}
-              transition={{ delay: navLinks.length * 0.1 }}
-              className="w-full max-w-xs flex flex-col gap-4"
-            >
-              <button
-                onClick={toggleThemeMode}
-                className="flex items-center justify-center gap-3 w-full py-3.5 rounded-full font-mono text-sm text-center text-accent-cyan border border-accent-cyan/20 hover:bg-accent-cyan/5 transition-all duration-300 focus:outline-none"
-              >
-                {themeMode === 'dark' ? (
-                  <>
-                    <Sun className="w-4 h-4" />
-                    <span>Light Mode</span>
-                  </>
-                ) : (
-                  <>
-                    <Moon className="w-4 h-4" />
-                    <span>Dark Mode</span>
-                  </>
-                )}
-              </button>
-
+            <div className="w-full pt-3 border-t border-[var(--border-glow)] flex flex-col gap-3">
               <a
                 href="/assets/resume/Karan_Kumar_Motton_Resume.pdf"
                 download
                 onMouseEnter={() => dispatchGlowEvent(true)}
                 onMouseLeave={() => dispatchGlowEvent(false)}
-                className="flex items-center justify-center gap-2 w-full py-3.5 rounded-full font-mono text-sm text-center text-accent-cyan border border-accent-cyan hover:bg-accent-cyan/5 shadow-[0_0_15px_rgba(255,159,28,0.15)]"
+                className="flex items-center justify-center gap-2 w-full py-3 rounded-xl font-mono text-sm font-semibold text-accent-cyan bg-accent-cyan/15 hover:bg-accent-cyan/25 border border-accent-cyan/30 transition-all shadow-[inset_0_1px_0_0_rgba(var(--accent-cyan-rgb),0.2)]"
               >
-                <ArrowDownToLine className="w-4 h-4" />
-                Download Resume
+                <span className="w-2 h-2 rounded-full bg-accent-cyan shadow-[0_0_6px_var(--accent-cyan)]" />
+                <span>Download Resume</span>
+                <ArrowDownToLine className="w-4 h-4 text-accent-cyan" />
               </a>
-            </motion.div>
+            </div>
           </motion.div>
         )}
       </AnimatePresence>

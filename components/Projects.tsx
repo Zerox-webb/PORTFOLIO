@@ -49,7 +49,7 @@ export default function Projects() {
             PROJECTS
           </span>
           <h2 className="text-3xl sm:text-4xl md:text-5xl font-bold font-display tracking-tight text-text-primary">
-            Things I've built
+            Things I&apos;ve built
           </h2>
         </div>
 

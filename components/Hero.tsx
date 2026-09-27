@@ -58,7 +58,7 @@ export default function Hero() {
           transition={{ duration: 0.6, delay: 0.2 }}
           className="font-mono text-sm md:text-base text-text-secondary tracking-wider"
         >
-          👋 Hey there, I'm
+          👋 Hey there, I&apos;m
         </motion.p>
 
         {/* Line 2 */}

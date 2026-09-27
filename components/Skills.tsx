@@ -60,7 +60,7 @@ export default function Skills() {
   return (
     <section id="skills" className="relative py-24 px-6 bg-bg-secondary/45">
       <div className="max-w-7xl mx-auto font-sans">
-        
+
         {/* Section Header */}
         <div className="text-center max-w-2xl mx-auto mb-16 space-y-3">
           <span className="font-mono text-xs font-semibold uppercase tracking-wider text-accent-cyan">

@@ -6,7 +6,7 @@ import { GraduationCap, BookOpen, Calendar, MapPin } from 'lucide-react';
 
 export default function Education() {
   return (
-    <section id="education" className="relative py-24 px-6 bg-bg-secondary/15">
+    <section id="education" className="relative py-24 px-6 overflow-hidden">
       <div className="max-w-6xl mx-auto font-sans">
         
         {/* Section Header */}
@@ -111,7 +111,7 @@ export default function Education() {
             {/* stream description */}
             <div className="pt-6 border-t border-accent-cyan/10 flex justify-between items-center">
               <span className="font-mono text-xs text-text-secondary uppercase font-medium">Stream</span>
-              <span className="font-mono text-sm font-semibold text-white">Non-Medical (Science)</span>
+              <span className="font-mono text-sm font-semibold text-text-primary">Non-Medical (Science)</span>
             </div>
           </motion.div>
 

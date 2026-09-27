@@ -5,10 +5,10 @@ import { motion, useScroll, useSpring } from 'framer-motion';
 import { Calendar, Briefcase, ChevronRight } from 'lucide-react';
 
 export default function Experience() {
-  const containerRef = useRef<HTMLDivElement>(null);
+  const sectionRef = useRef<HTMLElement>(null);
   
   const { scrollYProgress } = useScroll({
-    target: containerRef,
+    target: sectionRef,
     offset: ["start center", "end center"],
   });
 
@@ -19,7 +19,7 @@ export default function Experience() {
   });
 
   return (
-    <section id="experience" className="relative py-24 px-6 bg-bg-secondary/25" ref={containerRef}>
+    <section id="experience" className="relative py-24 px-6 bg-bg-secondary/25" ref={sectionRef}>
       <div className="max-w-4xl mx-auto font-sans">
         
         {/* Section Header */}
@@ -28,7 +28,7 @@ export default function Experience() {
             EXPERIENCE
           </span>
           <h2 className="text-3xl sm:text-4xl md:text-5xl font-bold font-display tracking-tight text-text-primary">
-            Where I've worked
+            Where I&apos;ve worked
           </h2>
         </div>
 

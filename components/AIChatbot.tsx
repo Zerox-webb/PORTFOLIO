@@ -274,7 +274,7 @@ export default function AIChatbot() {
                 <div>
                   <div className="flex items-center gap-1.5">
                     <span className="font-mono text-xs font-bold uppercase tracking-wider text-text-primary">
-                      Karan's RAG Assistant
+                      Karan&apos;s RAG Assistant
                     </span>
                     <span className="px-1.5 py-0.2 rounded bg-accent-cyan/15 text-[9px] font-mono text-accent-cyan border border-accent-cyan/20">
                       v2.0

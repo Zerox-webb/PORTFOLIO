@@ -48,7 +48,7 @@ const cardVariants = {
 
 export default function Certifications() {
   return (
-    <section id="certifications" className="relative py-24 px-6 overflow-hidden">
+    <section id="certifications" className="relative py-24 px-6 bg-bg-secondary/15">
       <div className="max-w-7xl mx-auto font-sans">
         
         {/* Section Header */}
@@ -57,7 +57,7 @@ export default function Certifications() {
             CERTIFICATIONS
           </span>
           <h2 className="text-3xl sm:text-4xl md:text-5xl font-bold font-display tracking-tight text-text-primary">
-            What I've been certified in
+            What I&apos;ve been certified in
           </h2>
         </div>
 
