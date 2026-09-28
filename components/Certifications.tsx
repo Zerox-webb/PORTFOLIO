@@ -9,22 +9,22 @@ const certs = [
     id: 1,
     title: 'Fundamentals of Encryption & Quantum-Safe Techniques',
     issuer: 'IBM SkillsBuild',
-    logo: <Shield className="w-8 h-8 text-[#0f62fe]" />,
-    glowClass: 'shadow-[0_0_15px_rgba(15,98,254,0.12)] border-[#0f62fe]/20 hover:border-[#0f62fe]/40',
+    logo: <Shield className="w-8 h-8 text-accent-cyan" />,
+    glowClass: 'shadow-[0_0_15px_rgba(var(--accent-cyan-rgb),0.12)] border-accent-cyan/20 hover:border-accent-cyan/40',
   },
   {
     id: 2,
     title: 'Full Stack Development (MERN)',
     issuer: 'Novitech',
-    logo: <Layout className="w-8 h-8 text-[#10b981]" />,
-    glowClass: 'shadow-[0_0_15px_rgba(16,185,129,0.12)] border-[#10b981]/20 hover:border-[#10b981]/40',
+    logo: <Layout className="w-8 h-8 text-accent-mid" />,
+    glowClass: 'shadow-[0_0_15px_rgba(var(--accent-cyan-rgb),0.12)] border-accent-mid/20 hover:border-accent-mid/40',
   },
   {
     id: 3,
     title: 'OCI Generative AI Professional',
     issuer: 'Oracle Cloud Infrastructure',
-    logo: <BrainCircuit className="w-8 h-8 text-[#ea580c]" />,
-    glowClass: 'shadow-[0_0_15px_rgba(234,88,12,0.12)] border-[#ea580c]/20 hover:border-[#ea580c]/40',
+    logo: <BrainCircuit className="w-8 h-8 text-accent-purple" />,
+    glowClass: 'shadow-[0_0_15px_rgba(var(--accent-purple-rgb),0.12)] border-accent-purple/20 hover:border-accent-purple/40',
   },
 ];
 
@@ -48,8 +48,13 @@ const cardVariants = {
 
 export default function Certifications() {
   return (
-    <section id="certifications" className="relative py-24 px-6 bg-bg-secondary/15">
-      <div className="max-w-7xl mx-auto font-sans">
+    <section id="certifications" className="relative py-20 sm:py-24 lg:py-28 px-4 sm:px-6 lg:px-8 xl:px-10 overflow-hidden bg-bg-secondary/15">
+      {/* Subtle top section divider */}
+      <div className="max-w-6xl mx-auto mb-14 sm:mb-18">
+        <div className="w-full h-px bg-gradient-to-r from-transparent via-[#FF9D1C]/20 to-transparent" />
+      </div>
+
+      <div className="max-w-6xl mx-auto font-sans">
         
         {/* Section Header */}
         <div className="text-center mb-16 space-y-3">

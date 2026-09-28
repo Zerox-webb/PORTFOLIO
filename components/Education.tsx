@@ -6,7 +6,12 @@ import { GraduationCap, BookOpen, Calendar, MapPin } from 'lucide-react';
 
 export default function Education() {
   return (
-    <section id="education" className="relative py-24 px-6 overflow-hidden">
+    <section id="education" className="relative py-20 sm:py-24 lg:py-28 px-4 sm:px-6 lg:px-8 xl:px-10 overflow-hidden">
+      {/* Subtle top section divider */}
+      <div className="max-w-6xl mx-auto mb-14 sm:mb-18">
+        <div className="w-full h-px bg-gradient-to-r from-transparent via-[#FF9D1C]/20 to-transparent" />
+      </div>
+
       <div className="max-w-6xl mx-auto font-sans">
         
         {/* Section Header */}

@@ -31,7 +31,7 @@ const smallProjects = [
   {
     icon: '🌍',
     title: 'Countries by Population Analysis',
-    period: 'jan 2026 – Apr 2026',
+    period: 'Jan 2026 – Apr 2026',
     description: 'Cleaned and analyzed global population datasets. Generated interactive visualizations and actionable insights through statistical analysis.',
     tags: ['Python', 'Pandas', 'NumPy', 'Matplotlib', 'Seaborn'],
     github: 'https://github.com/Zerox-webb',
@@ -40,8 +40,13 @@ const smallProjects = [
 
 export default function Projects() {
   return (
-    <section id="projects" className="relative py-24 px-6 overflow-hidden">
-      <div className="max-w-7xl mx-auto font-sans">
+    <section id="projects" className="relative py-24 sm:py-28 lg:py-32 px-4 sm:px-6 lg:px-8 xl:px-10 overflow-hidden">
+      {/* Subtle top section divider */}
+      <div className="max-w-6xl mx-auto mb-16 sm:mb-20">
+        <div className="w-full h-px bg-gradient-to-r from-transparent via-[#FF9D1C]/20 to-transparent" />
+      </div>
+
+      <div className="max-w-6xl mx-auto font-sans">
         
         {/* Section Header */}
         <div className="text-left mb-16 space-y-3">

@@ -58,8 +58,13 @@ const cardVariants = {
 
 export default function Skills() {
   return (
-    <section id="skills" className="relative py-24 px-6 bg-bg-secondary/45">
-      <div className="max-w-7xl mx-auto font-sans">
+    <section id="skills" className="relative py-20 sm:py-24 lg:py-28 px-4 sm:px-6 lg:px-8 xl:px-10 overflow-hidden bg-bg-secondary/35">
+      {/* Subtle top section divider */}
+      <div className="max-w-6xl mx-auto mb-14 sm:mb-18">
+        <div className="w-full h-px bg-gradient-to-r from-transparent via-[#FF9D1C]/20 to-transparent" />
+      </div>
+
+      <div className="max-w-6xl mx-auto font-sans">
 
         {/* Section Header */}
         <div className="text-center max-w-2xl mx-auto mb-16 space-y-3">

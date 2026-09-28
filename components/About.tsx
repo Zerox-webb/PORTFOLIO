@@ -198,7 +198,12 @@ export default function About() {
   }, []);
 
   return (
-    <section id="about" className="relative py-24 px-6 overflow-hidden">
+    <section id="about" className="relative py-20 sm:py-24 lg:py-28 px-4 sm:px-6 lg:px-8 xl:px-10 overflow-hidden">
+      {/* Subtle top section divider */}
+      <div className="max-w-6xl mx-auto mb-14 sm:mb-18">
+        <div className="w-full h-px bg-gradient-to-r from-transparent via-[#FF9D1C]/20 to-transparent" />
+      </div>
+
       {/* Background Glow Effect triggered by Hero actions */}
       <div 
         className={`absolute inset-0 z-0 overflow-hidden pointer-events-none transition-opacity duration-700 ease-in-out ${
@@ -208,7 +213,7 @@ export default function About() {
         <div className="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-[600px] h-[600px] rounded-full bg-gradient-to-tr from-accent-cyan/15 to-accent-purple/15 blur-[120px] animate-pulse" />
       </div>
 
-      <div className="max-w-7xl mx-auto relative z-10">
+      <div className="max-w-6xl mx-auto relative z-10 font-sans">
         <div className="grid grid-cols-1 lg:grid-cols-12 gap-12 lg:gap-16 items-center">
           
           {/* Left Column: Avatar & Floating badges */}

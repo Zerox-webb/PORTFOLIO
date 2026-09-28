@@ -156,7 +156,7 @@ export default function Preloader() {
             <div className="flex flex-col items-center justify-center space-y-8 my-auto relative w-full max-w-lg">
               
               {/* AI Neural Mesh Glow Background */}
-              <div className="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-96 h-96 rounded-full bg-gradient-to-tr from-accent-cyan/20 via-accent-purple/25 to-pink-500/20 blur-[110px] animate-pulse pointer-events-none" />
+              <div className="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-96 h-96 rounded-full bg-gradient-to-tr from-accent-cyan/20 via-accent-purple/20 to-accent-mid/15 blur-[110px] animate-pulse pointer-events-none" />
 
               {/* FLOATING GENAI TOPIC NODES BACKGROUND ORBIT */}
               <div className="absolute -inset-10 md:-inset-16 pointer-events-none flex items-center justify-center">
@@ -168,13 +168,13 @@ export default function Preloader() {
                   className="w-full h-full relative"
                 >
                   {/* GenAI Topic Node 1: RAG */}
-                  <div className="absolute -top-2 left-4 md:left-8 px-2.5 py-1 rounded-full bg-accent-cyan/15 border border-accent-cyan/40 text-[10px] font-mono font-semibold text-accent-cyan shadow-[0_0_12px_rgba(0,243,255,0.3)] backdrop-blur-md flex items-center gap-1">
+                  <div className="absolute -top-2 left-4 md:left-8 px-2.5 py-1 rounded-full bg-accent-cyan/15 border border-accent-cyan/40 text-[10px] font-mono font-semibold text-accent-cyan shadow-[0_0_12px_rgba(var(--accent-cyan-rgb),0.3)] backdrop-blur-md flex items-center gap-1">
                     <span className="w-1.5 h-1.5 rounded-full bg-accent-cyan animate-ping" />
                     ⚡ RAG_PIPELINE
                   </div>
 
                   {/* GenAI Topic Node 2: Llama 3 */}
-                  <div className="absolute top-1/4 -right-4 md:-right-8 px-2.5 py-1 rounded-full bg-accent-purple/15 border border-accent-purple/40 text-[10px] font-mono font-semibold text-accent-purple shadow-[0_0_12px_rgba(168,85,247,0.3)] backdrop-blur-md flex items-center gap-1">
+                  <div className="absolute top-1/4 -right-4 md:-right-8 px-2.5 py-1 rounded-full bg-accent-purple/15 border border-accent-purple/40 text-[10px] font-mono font-semibold text-accent-purple shadow-[0_0_12px_rgba(var(--accent-purple-rgb),0.3)] backdrop-blur-md flex items-center gap-1">
                     🦙 LLAMA_3_8B
                   </div>
 
@@ -243,13 +243,13 @@ export default function Preloader() {
                   width={size} 
                   height={size} 
                   viewBox={`0 0 ${size} ${size}`}
-                  className="transform -rotate-90 drop-shadow-[0_0_25px_rgba(0,243,255,0.5)]"
+                  className="transform -rotate-90 drop-shadow-[0_0_25px_rgba(var(--accent-cyan-rgb),0.5)]"
                 >
                   <defs>
                     <linearGradient id="aiCircleGradient" x1="0%" y1="0%" x2="100%" y2="100%">
-                      <stop offset="0%" stopColor="#00f3ff" />
-                      <stop offset="50%" stopColor="#a855f7" />
-                      <stop offset="100%" stopColor="#ec4899" />
+                      <stop offset="0%" stopColor="#FF9D1C" />
+                      <stop offset="50%" stopColor="#FF7A18" />
+                      <stop offset="100%" stopColor="#E76F51" />
                     </linearGradient>
                   </defs>
                   
@@ -284,7 +284,7 @@ export default function Preloader() {
                   style={{ transform: `rotate(${(progress / 100) * 360 - 90}deg)` }}
                 >
                   <div 
-                    className="absolute top-1/2 right-[27px] md:right-[31px] -translate-y-1/2 w-5 h-5 rounded-full bg-white border-2 border-accent-cyan shadow-[0_0_20px_#00f3ff,0_0_40px_#a855f7] flex items-center justify-center"
+                    className="absolute top-1/2 right-[27px] md:right-[31px] -translate-y-1/2 w-5 h-5 rounded-full bg-white border-2 border-accent-cyan shadow-[0_0_20px_rgba(var(--accent-cyan-rgb),0.8),0_0_35px_rgba(var(--accent-purple-rgb),0.6)] flex items-center justify-center"
                   >
                     <span className="w-2 h-2 rounded-full bg-accent-cyan animate-ping" />
                   </div>
@@ -294,7 +294,7 @@ export default function Preloader() {
                 <div className="absolute inset-0 flex flex-col items-center justify-center text-center p-4">
                   
                   {/* Glowing AI Brain / Neural Icon Badge */}
-                  <div className="w-14 h-14 rounded-2xl bg-gradient-to-tr from-accent-cyan/30 via-[#0a0f1d] to-accent-purple/30 border border-accent-cyan/40 flex items-center justify-center shadow-[0_0_30px_rgba(0,243,255,0.35)] mb-2 backdrop-blur-xl">
+                  <div className="w-14 h-14 rounded-2xl bg-gradient-to-tr from-accent-cyan/30 via-[#0a0f1d] to-accent-purple/30 border border-accent-cyan/40 flex items-center justify-center shadow-[0_0_30px_rgba(var(--accent-cyan-rgb),0.35)] mb-2 backdrop-blur-xl">
                     <Brain className="w-7 h-7 text-accent-cyan animate-pulse" />
                   </div>
 
@@ -303,7 +303,7 @@ export default function Preloader() {
                     key={progress}
                     initial={{ scale: 0.95 }}
                     animate={{ scale: 1 }}
-                    className="text-4xl md:text-5xl font-black font-mono tracking-tight text-transparent bg-clip-text bg-gradient-to-r from-accent-cyan via-white to-accent-purple drop-shadow-[0_0_15px_rgba(0,243,255,0.4)]"
+                    className="text-4xl md:text-5xl font-black font-mono tracking-tight text-transparent bg-clip-text bg-gradient-to-r from-accent-cyan via-white to-accent-purple drop-shadow-[0_0_15px_rgba(var(--accent-cyan-rgb),0.4)]"
                   >
                     {progress}%
                   </motion.span>
@@ -339,7 +339,7 @@ export default function Preloader() {
                 {aiTelemetries.map((item) => (
                   <div 
                     key={item.label} 
-                    className="px-2.5 py-1.5 rounded-lg bg-[#0a0f1d]/80 border border-accent-cyan/25 flex flex-col items-center justify-center shadow-[0_0_12px_rgba(0,243,255,0.1)] backdrop-blur-md"
+                    className="px-2.5 py-1.5 rounded-lg bg-[#0a0f1d]/80 border border-accent-cyan/25 flex flex-col items-center justify-center shadow-[0_0_12px_rgba(var(--accent-cyan-rgb),0.1)] backdrop-blur-md"
                   >
                     <span className="text-[9px] text-text-muted font-bold tracking-wider">{item.label}</span>
                     <span className="text-[11px] font-bold text-accent-cyan">{item.val}</span>
@@ -376,7 +376,7 @@ export default function Preloader() {
               initial={{ opacity: 0, scale: 0.5 }}
               animate={{ opacity: [0, 1, 0], scale: [0.5, 3] }}
               transition={{ duration: 0.85, ease: [0.87, 0, 0.13, 1] }}
-              className="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-96 h-96 rounded-full bg-gradient-to-r from-accent-cyan via-accent-purple to-pink-500 blur-[90px] z-30 pointer-events-none"
+              className="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-96 h-96 rounded-full bg-gradient-to-r from-accent-cyan via-accent-mid to-accent-purple blur-[90px] z-30 pointer-events-none"
             />
           )}
 

@@ -7,8 +7,8 @@ export default function Footer() {
   const currentYear = new Date().getFullYear();
 
   return (
-    <footer className="relative border-t border-accent-cyan/10 py-8 px-6 bg-bg-primary z-10 font-sans">
-      <div className="max-w-7xl mx-auto flex flex-col md:flex-row items-center justify-between gap-4 text-xs text-text-muted">
+    <footer className="relative border-t border-[#FF9D1C]/15 py-10 sm:py-12 px-4 sm:px-6 lg:px-8 xl:px-10 bg-[#090909] z-10 font-sans">
+      <div className="max-w-6xl mx-auto flex flex-col md:flex-row items-center justify-between gap-4 text-xs text-[#9A948A]">
         
         {/* Left: Copyright */}
         <div className="order-2 md:order-1 font-mono">
@@ -26,7 +26,7 @@ export default function Footer() {
             href="https://www.linkedin.com/in/karankumarmotton77"
             target="_blank"
             rel="noopener noreferrer"
-            className="hover:text-accent-cyan hover:scale-110 transition-all duration-300 text-text-secondary hover:text-accent-cyan"
+            className="hover:text-accent-cyan hover:scale-110 transition-all duration-300 text-text-secondary"
             aria-label="LinkedIn"
           >
             <Linkedin className="w-4.5 h-4.5" />

@@ -26,8 +26,9 @@ const config: Config = {
         },
       },
       fontFamily: {
-        sans: ["Times New Roman", "Times", "serif"],
-        display: ["Times New Roman", "Times", "serif"],
+        sans: ["var(--font-plus-jakarta)", "'Plus Jakarta Sans'", "-apple-system", "BlinkMacSystemFont", "'Segoe UI'", "Roboto", "sans-serif"],
+        display: ["var(--font-editorial)", "'Cormorant Garamond'", "'Playfair Display'", "serif"],
+        editorial: ["var(--font-editorial)", "'Cormorant Garamond'", "'Playfair Display'", "serif"],
         mono: ["var(--font-jetbrains-mono)", "monospace"],
       },
       backgroundImage: {

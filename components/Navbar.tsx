@@ -7,6 +7,7 @@ import Magnetic from '@/components/Magnetic';
 import { useTheme } from '@/components/ThemeProvider';
 
 const navLinks = [
+  
   { name: 'About', href: '#about' },
   { name: 'Skills', href: '#skills' },
   { name: 'Projects', href: '#projects' },
@@ -99,7 +100,7 @@ export default function Navbar() {
         initial={{ y: -16, opacity: 0 }}
         animate={{ y: 0, opacity: 1 }}
         transition={{ duration: 0.7, delay: 0.8, ease: [0.16, 1, 0.3, 1] }}
-        className="fixed top-4 sm:top-6 inset-x-0 z-40 flex justify-center pointer-events-none px-4 sm:px-6 lg:px-8"
+        className="fixed top-4 sm:top-6 inset-x-0 z-40 flex justify-center pointer-events-none px-4 sm:px-6 lg:px-8 xl:px-10"
       >
         <div
           className={`pointer-events-auto relative w-full max-w-6xl xl:max-w-7xl rounded-2xl transition-all duration-300 ease-out flex items-center justify-between backdrop-blur-xl border border-accent-cyan/35 dark:border-accent-cyan/30 ${
@@ -128,14 +129,14 @@ export default function Navbar() {
             <a
               href="#hero"
               onClick={(e) => handleLinkClick(e, '#hero')}
-              className="group flex items-center gap-1 font-mono text-xs sm:text-sm tracking-wider uppercase select-none transition-all duration-200 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent-cyan/80 focus-visible:ring-offset-2 focus-visible:ring-offset-bg-primary rounded-lg py-1 px-1.5"
+              className="group flex items-center gap-1.5 font-mono text-xs sm:text-sm tracking-widest uppercase select-none transition-all duration-200 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent-cyan/80 focus-visible:ring-offset-2 focus-visible:ring-offset-bg-primary rounded-lg py-1 px-1.5"
               aria-label="Karan Kumar Motton - Home"
             >
-              <span className="text-accent-cyan/60 transition-colors duration-200 group-hover:text-accent-cyan font-bold">&lt;</span>
+              <span className="text-accent-cyan transition-colors duration-200 group-hover:text-accent-cyan font-bold">&lt;</span>
               <span className="font-bold text-text-primary tracking-widest transition-colors duration-200 group-hover:text-accent-cyan">
                 KARAN.KM
               </span>
-              <span className="text-accent-cyan/60 transition-colors duration-200 group-hover:text-accent-cyan font-bold">&gt;</span>
+              <span className="text-accent-cyan transition-colors duration-200 group-hover:text-accent-cyan font-bold">/&gt;</span>
             </a>
           </div>
 

@@ -64,7 +64,7 @@ const themes = [
     },
     light: {
       bgPrimary: '#F6F9F7',
-      bgSecondary: '#EBEFECE',
+      bgSecondary: '#EBEFEC',
       bgCard: '#DDE5E0',
       accentCyan: '#059669',
       accentCyanRgb: '5, 150, 105',

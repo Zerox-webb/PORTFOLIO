@@ -105,7 +105,12 @@ export default function Contact() {
   };
 
   return (
-    <section id="contact" className="relative py-24 px-6 overflow-hidden">
+    <section id="contact" className="relative py-24 sm:py-28 lg:py-32 px-4 sm:px-6 lg:px-8 xl:px-10 overflow-hidden">
+      {/* Subtle top section divider */}
+      <div className="max-w-5xl mx-auto mb-16 sm:mb-20">
+        <div className="w-full h-px bg-gradient-to-r from-transparent via-[#FF9D1C]/25 to-transparent" />
+      </div>
+
       <div className="max-w-5xl mx-auto font-sans">
         
         {/* Section Header */}

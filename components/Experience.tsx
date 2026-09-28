@@ -2,7 +2,7 @@
 
 import React, { useRef } from 'react';
 import { motion, useScroll, useSpring } from 'framer-motion';
-import { Calendar, Briefcase, ChevronRight } from 'lucide-react';
+import { Briefcase, ChevronRight } from 'lucide-react';
 
 export default function Experience() {
   const sectionRef = useRef<HTMLElement>(null);
@@ -19,8 +19,13 @@ export default function Experience() {
   });
 
   return (
-    <section id="experience" className="relative py-24 px-6 bg-bg-secondary/25" ref={sectionRef}>
-      <div className="max-w-4xl mx-auto font-sans">
+    <section id="experience" className="relative py-20 sm:py-24 lg:py-28 px-4 sm:px-6 lg:px-8 xl:px-10 overflow-hidden bg-bg-secondary/25" ref={sectionRef}>
+      {/* Subtle top section divider */}
+      <div className="max-w-5xl mx-auto mb-14 sm:mb-18">
+        <div className="w-full h-px bg-gradient-to-r from-transparent via-[#FF9D1C]/20 to-transparent" />
+      </div>
+
+      <div className="max-w-5xl mx-auto font-sans">
         
         {/* Section Header */}
         <div className="text-center mb-16 space-y-3">
@@ -45,7 +50,7 @@ export default function Experience() {
           {/* Item 1: Coder Roots */}
           <div className="relative grid grid-cols-1 md:grid-cols-12 gap-4 items-start">
             <div className="absolute left-4 md:left-1/2 md:transform md:-translate-x-1/2 top-6 z-10">
-              <div className="w-[12px] h-[12px] bg-accent-cyan border-2 border-bg-primary rounded-full shadow-[0_0_12px_rgba(0,229,255,0.8)]" />
+              <div className="w-[12px] h-[12px] bg-accent-cyan border-2 border-bg-primary rounded-full shadow-[0_0_12px_rgba(var(--accent-cyan-rgb),0.8)]" />
             </div>
 
             <motion.div
@@ -95,7 +100,7 @@ export default function Experience() {
           <div className="relative grid grid-cols-1 md:grid-cols-12 gap-4 items-start">
             <div className="hidden md:block md:col-span-6" />
             <div className="absolute left-4 md:left-1/2 md:transform md:-translate-x-1/2 top-6 z-10">
-              <div className="w-[12px] h-[12px] bg-accent-purple border-2 border-bg-primary rounded-full shadow-[0_0_12px_rgba(168,85,247,0.8)]" />
+              <div className="w-[12px] h-[12px] bg-accent-purple border-2 border-bg-primary rounded-full shadow-[0_0_12px_rgba(var(--accent-purple-rgb),0.8)]" />
             </div>
 
             <motion.div
